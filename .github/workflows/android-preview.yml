@@ -147,6 +147,18 @@ jobs:
           git archive --format=tar HEAD | gzip -n > artifacts/HDS-Android-$HDS_VERSION-source.tar.gz
           cd artifacts
           sha256sum *.apk *.tar.gz > SHA256SUMS.txt
+      - name: Verify signed 10.0.0 upgrade against published 9.7.6
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ $(node -p "require('./package.json').version") == "10.0.0" ]] || exit 0
+          baseline="$RUNNER_TEMP/hds-9.7.6-baseline.apk"
+          curl --fail --silent --show-error --location --retry 3 --max-time 240 \
+            'https://github.com/sl251/HDSI-Android/releases/download/v0.1.0-preview.9.7.6/HDS-Android-0.1.0-preview.9.7.6-arm64.apk' \
+            --output "$baseline"
+          printf '%s  %s\n' '39aab038ab986b3f90be1fe3640a40dbecda43d7046d7ad42561d8860521e8d6' "$baseline" | sha256sum -c -
+          bash scripts/check-apk-upgrade.sh "$baseline" artifacts/HDS-Android-10.0.0-arm64.apk \
+            "$ANDROID_HOME/build-tools/35.0.0" | tee artifacts/apk-upgrade-9.7.6-to-10.0.0.txt
       - name: Upload preview and build evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -177,6 +189,7 @@ jobs:
           HDS_VERSION=$(node -p "require('./package.json').version")
           case "$HDS_VERSION" in
             0.1.0-preview.*) ;;
+            10.0.0) echo "10.0.0 is an acceptance build; do not create a release."; exit 0 ;;
             *) echo "Unexpected package version: $HDS_VERSION" >&2; exit 1 ;;
           esac
           tag="v$HDS_VERSION"

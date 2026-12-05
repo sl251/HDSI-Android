@@ -98,7 +98,7 @@
 - **SQLite 数据库**：1.0.1 `registerTables` 对既有表执行非破坏性补列（新增 `interlude_fact.sourceChannel`），配合移动端 `mobileEmbeddingIdentity` 的可空列（`interlude_fact.embeddingIdentity`、`interlude_sticker.embeddingIdentity`），绝不清库。
 - **用户 `mobileConfig` JSON**：旧版可能保存已移除的 `urge.proactiveWillingnessThreshold`；在 `normalizeMobileConfig` 与 `MobileSettingsCodec.kt` 中需平滑忽略该已弃用字段（而不是抛「不支持的配置字段」阻断启动或打开设置）。
 - **配置边界**：`deliveryPolicy` 只开放现行的每目标上限和间隔。`deferralValidityMinutes` 尚无生产延期路径，暂不开放。旧 Agency 设置在未设置显式策略时保守派生；旧 `proactive-check` 保留可读与运行兼容，不在移动启动时批量改写或删除。自适应上下文为显式选择，私聊/群聊均将 `low`、`advance` 限到 20 条；`fixed` 仍为 20 条锚点和 10 分钟窗口的并集，不等于 20 条硬上限。
-- **版本区分**：应用仍为 `0.1.0-preview.9.7.6` / `versionCode 42` / `io.hdsinterlude.android`，签名流程不改。引擎 `1.0.1` 取自 vendor 包版本；Android `BuildConfig.HDS_VERSION` 与宿主健康状态使用该来源，UI 分开显示。
+- **版本区分**：应用测试版为 `10.0.0` / `versionCode 43`，沿用包名 `io.hdsinterlude.android` 和原有签名。CI 对比已发布 9.7.6 的 APK 校验签名证书和版本，真机体验验收由用户手动执行。引擎 `1.0.1` 取自 vendor 包版本；Android `BuildConfig.HDS_VERSION` 与宿主健康状态使用该来源，UI 分开显示。
 
 ---
 
