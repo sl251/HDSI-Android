@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync, renameSync, statSync } from 'node:fs'
 import type { DiagnosticEvent } from '../packages/contracts/diagnostics'
 
 type Detail = Partial<Omit<DiagnosticEvent, 'id' | 'at' | 'requestIds' | 'stage' | 'outcome'>>
-const context = new AsyncLocalStorage<{ store: MessageDiagnostics; ids: string[]; epoch: number; active: boolean }>()
+const context = new AsyncLocalStorage<{ store: MessageDiagnostics; ids: string[]; epoch: number; active: boolean; modelAttempts: number }>()
 const safeId = (value: unknown): value is string => typeof value === 'string' && /^[a-zA-Z0-9-]{8,64}$/.test(value)
 const code = (value: unknown): value is string => typeof value === 'string' && /^[a-zA-Z0-9_:-]{1,80}$/.test(value)
 const mediaId = (value: unknown): value is string => typeof value === 'string' && /^[\w:-]{8,160}$/.test(value)
@@ -125,7 +125,7 @@ export class MessageDiagnostics {
 export function runMessageDiagnostics<T>(store: MessageDiagnostics | undefined, ids: string[], task: () => T): T {
   // An empty scope prevents background or other-channel work inheriting a local message.
   if (!store) return task()
-  const scope = { store, ids: ids.filter(safeId), epoch: store.epoch, active: true }
+  const scope = { store, ids: ids.filter(safeId), epoch: store.epoch, active: true, modelAttempts: 0 }
   return context.run(scope, () => {
     try {
       const result = task()
@@ -151,7 +151,12 @@ export function withDeliveryDiagnostics<T>(store: MessageDiagnostics | undefined
   if (hasMessageDiagnostics()) return task()
   return runMessageDiagnostics(store, store?.requestIdsForEntries(entries) ?? [], task)
 }
+export function diagnosticModelAttempts() {
+  return context.getStore()?.modelAttempts ?? 0
+}
 export async function diagnosticCall<T>(stage: string, task: () => Promise<T>, detail: Detail = {}): Promise<T> {
+  const scope = context.getStore()
+  if (stage === 'model' && scope?.active) scope.modelAttempts++
   const started = Date.now()
   diagnosticEvent(stage, 'started', detail)
   try { const result = await task(); diagnosticEvent(stage, 'succeeded', { ...detail, elapsedMs: Date.now() - started }); return result }

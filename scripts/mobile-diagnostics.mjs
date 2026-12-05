@@ -1,42 +1,18 @@
-// Host overlay: observability. Retry policy lives in runtime/model-retry.ts.
-// No upstream source files or narrative decisions are changed.
 export function withMessageDiagnostics(source, kind) {
   source = source.replace(/\r\n/g, '\n')
   const edit = (before, after) => {
+    if (source.split(after).length === 2) return
     if (source.split(before).length !== 2) throw new Error(`Message diagnostics overlay anchor drift (${kind}): ${before.slice(0, 100)}`)
     source = source.replace(before, () => after)
   }
-  const imports = "import { diagnosticEvent, diagnosticCall, diagnosticError, runMessageDiagnostics, withDeliveryDiagnostics } from '../../../runtime/message-diagnostics'\n"
-  if (kind === 'turn-engine') {
-    edit('  content: string\n  occurredAt: Date', '  mobileMessageId?: string\n  content: string\n  occurredAt: Date')
-    edit('turn.messages.push({ content, occurredAt: now,', "turn.messages.push({ mobileMessageId: session.platform === 'mobile-local' ? session.messageId : undefined, content, occurredAt: now,")
-    return source
-  }
+  let imports
   if (kind === 'service') {
-    edit("await session.send(outgoingContent, { mobileVoice: message.voice } as any)", "await session.send(outgoingContent, { mobileVoice: message.voice, mobileTraceEntry: message.scriptEvent?.scriptEntryId } as any)")
-    edit("await bot.sendMessage(privateChannelId, outgoingContent, undefined, { mobileVoice: message.voice } as any)", "await bot.sendMessage(privateChannelId, outgoingContent, undefined, { mobileVoice: message.voice, mobileTraceEntry: message.scriptEvent?.scriptEntryId } as any)")
-    edit('  private async flushBufferedNarrative(key: string, revision: number) {', `  private async flushBufferedNarrative(key: string, revision: number) {
-    const ids = (this.turnEngine.getTurn(key)?.messages ?? []).flatMap(message => message.mobileMessageId ? [message.mobileMessageId] : [])
-    return runMessageDiagnostics((this.config.model as any).mobileDiagnostics, ids, () => this.mobileFlushWithDiagnostics(key, revision))
-  }
-  private async mobileFlushWithDiagnostics(key: string, revision: number) {`)
-    edit('    if (!batch.length) return', "    if (!batch.length) return\n    diagnosticEvent('processing', 'started', { count: batch.length })")
-    edit('        : narrative.decision\n      const sticker = this.resolveSticker(decision.localMedia, stickerCatalog)', `        : narrative.decision
-      const sticker = this.resolveSticker(decision.localMedia, stickerCatalog)
-      diagnosticEvent('sticker', sticker ? 'selected' : 'skipped', { count: stickerCatalog.length })`)
-    edit('        const persisted = await this.persistDecision(current, currentParticipant, {', `        diagnosticEvent('decision', succeeded ? (sticker ? 'sticker_reply' : decision.interaction?.reply?.mode ?? 'unknown') : 'failed', {
-          reason: succeeded && !sticker && !decision.interaction?.reply?.mode ? 'unavailable_structure' : undefined,
-          willingness: decision.voice?.willingness,
-        })
-        const persisted = await this.persistDecision(current, currentParticipant, {`)
-    edit('          await this.scheduleNarrativeRetry(current.id, currentParticipant.id, now)', "          diagnosticEvent('processing', 'retry')\n          await this.scheduleNarrativeRetry(current.id, currentParticipant.id, now)")
-    edit("        this.reportStandalone('warn', '合并写作任务失败：参与者=%s 错误=%s', turn.participantId, error)", "        diagnosticEvent('processing', 'failed', { reason: diagnosticError(error) })\n        this.reportStandalone('warn', '合并写作任务失败：参与者=%s 错误=%s', turn.participantId, error)")
-    edit('      this.turnEngine.endFlush(key, requestId)', "      diagnosticEvent('processing', turn.obsoleteRequestIds.has(requestId) ? 'requeued' : 'settled')\n      this.turnEngine.endFlush(key, requestId)")
-    edit('    const startedAt = Date.now()\n    this.reportOperation', '    const mobileModelEventStart = (this.narrator as any).mobileModelEventCount ?? 0\n    const startedAt = Date.now()\n    this.reportOperation')
-    edit('      this.health?.recordNarrativeFailed(story.id)', "      if (((this.narrator as any).mobileModelEventCount ?? 0) === mobileModelEventStart) diagnosticEvent('model', 'failed', { reason: diagnosticError(error) })\n      this.health?.recordNarrativeFailed(story.id)")
+    imports = "import { diagnosticError, diagnosticEvent, diagnosticModelAttempts, runMessageDiagnostics, withDeliveryDiagnostics } from '../../../runtime/message-diagnostics'\n"
+    edit('    const task = executePrivateNarrativeTurn(this, key, revision)', `    const ids = (this.turnEngine.getTurn(key)?.messages ?? []).flatMap(message => message.messageId ? [message.messageId] : [])
+    const task = runMessageDiagnostics((this.config.model as any).mobileDiagnostics, ids, () => executePrivateNarrativeTurn(this, key, revision))`)
     edit('    return { messages: prepared, commit, scriptEntry }', "    diagnosticEvent('commit', 'succeeded', { entryId: scriptEntry?.id })\n    return { messages: prepared, commit, scriptEntry }")
-    // Due replies may create a fresh script entry. Carry only durable entry references
-    // into that model turn, then persist its new entry association for later transport.
+    edit('    const startedAt = Date.now()\n    const usingNarrativeModel', '    const modelAttemptsBefore = diagnosticModelAttempts()\n    const startedAt = Date.now()\n    const usingNarrativeModel')
+    edit('      this.health?.recordNarrativeFailed(story.id)', "      if (diagnosticModelAttempts() === modelAttemptsBefore) diagnosticEvent('model', 'failed', { reason: diagnosticError(error) })\n      this.health?.recordNarrativeFailed(story.id)")
     edit('    if (dueBatch) {\n      const current = await this.getStory(story.id)', `    if (dueBatch) await withDeliveryDiagnostics((this.config.model as any).mobileDiagnostics,
       dueBatch.flatMap(intent => typeof intent.payload?.scriptEvent?.scriptEntryId === 'number' ? [intent.payload.scriptEvent.scriptEntryId] : []), async () => {
       const current = await this.getStory(story.id)`)
@@ -44,13 +20,26 @@ export function withMessageDiagnostics(source, kind) {
     edit("          const streamRecovery = dueBatch.every(intent => intent.type === 'narrative-retry' && intent.payload?.streamRecovery === true)", `          diagnosticEvent('decision', succeeded ? decision.interaction?.reply?.mode ?? 'unknown' : 'failed')
           const streamRecovery = dueBatch.every(intent => intent.type === 'narrative-retry' && intent.payload?.streamRecovery === true)`)
   }
+  if (kind === 'turn-executor') {
+    imports = "import { diagnosticEvent, diagnosticError } from '../../../../runtime/message-diagnostics'\n"
+    edit('      emit(\'generating\')', "      emit('generating')\n      diagnosticEvent('processing', 'started', { count: batch.length })")
+    edit('        : narrative.decision\n      const sticker = svc.resolveSticker(decision.localMedia, stickerCatalog)', "        : narrative.decision\n      const sticker = svc.resolveSticker(decision.localMedia, stickerCatalog)\n      diagnosticEvent('sticker', sticker ? 'selected' : 'skipped', { count: stickerCatalog.length })")
+    edit('        const persisted = await svc.persistDecision(current, currentParticipant, {', `        diagnosticEvent('decision', succeeded ? (sticker ? 'sticker_reply' : decision.interaction?.reply?.mode ?? 'unknown') : 'failed', {
+          reason: succeeded && !sticker && !decision.interaction?.reply?.mode ? 'unavailable_structure' : undefined,
+          willingness: decision.voice?.willingness,
+        })
+        const persisted = await svc.persistDecision(current, currentParticipant, {`)
+    edit('          await svc.scheduleNarrativeRetry(current.id, currentParticipant.id, now)', "          diagnosticEvent('processing', 'retry')\n          await svc.scheduleNarrativeRetry(current.id, currentParticipant.id, now)")
+    edit("        svc.reportStandalone('warn', '合并写作任务失败：参与者=%s 错误=%s', turn.participantId, error)", "        diagnosticEvent('processing', 'failed', { reason: diagnosticError(error) })\n        svc.reportStandalone('warn', '合并写作任务失败：参与者=%s 错误=%s', turn.participantId, error)")
+    edit('      if (batch.length) emit(outcome)', "      diagnosticEvent('processing', turn.obsoleteRequestIds.has(requestId) ? 'requeued' : 'settled')\n      if (batch.length) emit(outcome)")
+  }
   if (kind === 'narrator') {
-    const signature = "  private async requestProvider(provider: ProviderConfig, request: NarrativeRequest, overrides: ChatRequestOverrides = {}, usages: TokenUsageRecord[] = [], task = '主叙事', attempt = 1): Promise<NarrativeDecision> {"
-    edit(signature, `${signature}
-    ;(this as any).mobileModelEventCount = ((this as any).mobileModelEventCount ?? 0) + 1
-    return diagnosticCall('model', () => this.mobileRequestProvider(provider, request, overrides, usages, task, attempt), { attempt, providerSlot: Math.max(0, this.config.providers.findIndex(row => row.id === provider.id) + 1) })
+    imports = "import { diagnosticCall } from '../../../runtime/message-diagnostics'\n"
+    const signature = "(provider: ProviderConfig, request: NarrativeRequest, overrides: ChatRequestOverrides = {}, usages: TokenUsageRecord[] = [], task = '主叙事'): Promise<NarrativeDecision> {"
+    edit(`  private async requestProvider${signature}`, `  private async requestProvider${signature}
+    return diagnosticCall('model', () => this.mobileRequestProvider(provider, request, overrides, usages, task), { attempt: overrides.attemptIndex, providerSlot: Math.max(0, this.config.providers.findIndex(row => row.id === provider.id) + 1) })
   }
-  private async mobileRequestProvider(provider: ProviderConfig, request: NarrativeRequest, overrides: ChatRequestOverrides = {}, usages: TokenUsageRecord[] = [], task = '主叙事', attempt = 1): Promise<NarrativeDecision> {`)
+  private async mobileRequestProvider${signature}`)
   }
-  return imports + source
+  return imports && !source.startsWith(imports) ? imports + source : source
 }

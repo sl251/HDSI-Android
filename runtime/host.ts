@@ -31,6 +31,7 @@ import { inspectPreset } from './preset'
 import { messagePush, serializeMessagePush, messagesSinceQuery, type PushRow } from './message-push'
 export { messagePush, serializeMessagePush, messagesSinceQuery } from './message-push'
 export { mobileSchema } from './mobile-config'
+export const engineVersion = HDS.version
 export { normalizeMobileConfig, mapMobileConfig } from './mobile-config'
 export { mobilePreset, inspectPreset } from './preset'
 
@@ -44,6 +45,7 @@ export async function startHost(input: HostConfig) {
   if (!input.card?.name || !input.model || !input.endpoint || !input.token || input.token.length < 32) throw new Error('Missing valid host configuration')
   const endpoint = new URL(input.endpoint)
   if (!['http:', 'https:'].includes(endpoint.protocol) || endpoint.username || endpoint.password) throw new Error('Invalid model endpoint')
+  const mobile = normalizeMobileConfig(input.mobileConfig)
   mkdirSync(input.dataDir, { recursive: true })
   const diagnostics = new MessageDiagnostics(join(input.dataDir, 'message-diagnostics.json'))
   // Old slots cannot be mapped to today's connection order after a restart.
@@ -68,12 +70,12 @@ export async function startHost(input: HostConfig) {
     constructor(ctx: Context) { super(ctx, {}, 'mobile-local'); this.user = { id: 'local-role', name: input.card.name } }
     async start() { this.online() }
     async dispose() { if (this.disposed) return; this.disposed = true; await super.dispose() }
-    async sendMessage(channelId: string, content: unknown, _referrer?: unknown, options?: SendOptions & { mobileTraceEntry?: number; mobileVoice?: { willingness: number } }) {
+    async sendMessage(channelId: string, content: unknown, _referrer?: unknown, options?: SendOptions & { mobileTraceEntry?: number; mobileVoice?: { willingness: number }; mobileStreamId?: string }) {
       const deliver = () => diagnosticCall('delivery', () => this.deliverLocal(channelId, content, options))
       return withDeliveryDiagnostics(diagnostics, options?.mobileTraceEntry ? [options.mobileTraceEntry] : [], () =>
         hasMessageDiagnostics() ? deliver() : runMessageDiagnostics(diagnostics, [randomUUID()], deliver))
     }
-    private async deliverLocal(channelId: string, content: unknown, options?: SendOptions & { mobileTraceEntry?: number; mobileVoice?: { willingness: number } }) {
+    private async deliverLocal(channelId: string, content: unknown, options?: SendOptions & { mobileTraceEntry?: number; mobileVoice?: { willingness: number }; mobileStreamId?: string }) {
       if (restoreHeld || storyPaused) throw new Error('故事已暂停，请先明确恢复运行')
       if (!['private:local-user', 'local-user'].includes(channelId)) throw new Error('Local transport target is not authorized')
       const elements = h.parse(String(content))
@@ -102,7 +104,7 @@ export async function startHost(input: HostConfig) {
           `按照角色的性格自然朗读，不增加台词。角色：${input.card.name}。性格：${input.card.personality || input.card.description || ''}`.slice(0, 3000), randomUUID(), value => { diagnosticEvent('voice', value.status, { reason: value.reason, elapsedMs: value.elapsedMs }) })
         }
         preserveAudio(row.audio)
-        const id = experience.takeStream(row.content) ?? randomUUID(), occurredAt = new Date(Math.max(Date.now(), this.lastMessageTime + 1))
+        const id = experience.takeStream(row.content, options?.mobileStreamId) ?? randomUUID(), occurredAt = new Date(Math.max(Date.now(), this.lastMessageTime + 1))
         this.lastMessageTime = occurredAt.getTime()
         if (restoreHeld || storyPaused) throw new Error('故事已暂停，请先明确恢复运行')
         await app.database.create('mobile_message', { id, direction: 'character', ...row, occurredAt, status: 'delivered' })
@@ -117,7 +119,6 @@ export async function startHost(input: HostConfig) {
   }
   let bot!: LocalBot
   app.plugin(ctx => { bot = new LocalBot(ctx) })
-  const mobile = normalizeMobileConfig(input.mobileConfig)
   const budget = new BackgroundBudget(join(input.qqDir ?? input.dataDir, 'background-budget.json'), mobile.backgroundLimit)
   const stickerConfig = localStickerConfig(input.dataDir)
   const mapped = mapMobileConfig(mobile, input.autoAdvance)
@@ -368,6 +369,7 @@ export async function startHost(input: HostConfig) {
       story = await app.interlude.setStatus(story, paused ? 'paused' : 'active')
       if (!paused && restoreHeld) { await app.interlude.setDesktopRuntimePhase('running'); unlinkSync(restoreMarker); restoreHeld = false }
       storyPaused = paused; experience.setPaused(paused)
+      if (!paused) await app.interlude.scheduleNextPendingWake(story.id, true)
       return { status: paused ? 'paused' : 'active' }
     }
     if (method === 'messages.sendLocal') {

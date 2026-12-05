@@ -31,12 +31,12 @@ export function experienceRuntime(options: { directory: string; identity?: strin
     stream(event: Omit<Turn, 'occurredAt'>) {
       if (stopped) return
       const previous = live?.id === event.id ? live : turns.read().rows.find(t => t.id === event.id)
-      live = { ...previous, ...event, occurredAt: previous?.occurredAt ?? new Date().toISOString() }
+      live = { ...previous, ...event, content: event.content ?? previous?.content, occurredAt: previous?.occurredAt ?? new Date().toISOString() }
       if (event.status !== 'streaming' || Date.now() - lastSave > 500) { saveTurn(live); lastSave = Date.now() }
       if (event.status !== 'streaming' || Date.now() - lastEmit > 50) { process.stdout.write(`HDS_REPLY_STREAM ${JSON.stringify(live)}\n`); lastEmit = Date.now() }
     },
-    takeStream(content: string) {
-      if (live && !live.delivered && live.content && content.startsWith(live.content.trim())) { return live.id }
+    takeStream(content: string, id?: string) {
+      if (id && live?.id === id && !live.delivered && live.content && content.startsWith(live.content.trim())) return id
     },
     deliveredStream(id: string) { if (live?.id === id) { live.delivered = true; saveTurn(live) } },
     replyState(id: string) { const turn = [...turns.read().rows, ...(live ? [live] : [])].reverse().find(t => t.sourceIds.includes(id)); return turn?.delivered ? 'completed' : turn?.status },

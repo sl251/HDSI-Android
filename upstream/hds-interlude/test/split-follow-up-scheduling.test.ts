@@ -5,7 +5,10 @@ import { InterludeService } from '../src/service'
 import { emptyStorySetting, emptyStoryState, NarrativeIntent } from '../src/types'
 
 const methods = InterludeService.prototype as any
-const now = new Date('2026-10-10T05:12:16.000Z')
+// 基线取真实时钟：scheduleNextPendingWake 的补排查询以 new Date() 为“严格
+// 未来”基准（issue #3），固定历史日期会被正确过滤、造出时钟伪差。全文件
+// 断言均为相对运算，基线平移不影响语义。
+const now = new Date()
 const minute = 60_000
 function intent(id: number, type: string, participantId = 'alice', delay = 0): NarrativeIntent {
   return { id, storyId: 's', participantId, type, summary: `task ${id}`, status: 'pending',
@@ -85,12 +88,13 @@ function harness(rows: NarrativeIntent[] = []) {
     },
     scheduleNextAutomaticAdvance: async () => {}, completeConversationFollowUps: async () => false,
     pauseAutomaticAdvanceAfterDelayedReply: async () => {},
+    canHandleStory: () => true,
     executeDeferredBrowserIntent: async (_story: any, item: any) => { rows.find(row => row.id === item.id)!.status = 'completed' },
     executeQzoneIntent: async (_story: any, item: any) => { rows.find(row => row.id === item.id)!.status = 'completed' },
     reportOperation: () => {}, reportStandalone: () => {}, report: (...args: any[]) => errors.push(args),
   }
   for (const name of ['dueIntents', 'retireExpiredFollowUps', 'pendingFollowUpCommitments', 'pendingSplitSegments',
-    'deferDueIntentsBehindPendingSplits', 'scheduleNextSplitWake', 'reconcileTerminalSplitIntent',
+    'deferDueIntentsBehindPendingSplits', 'scheduleNextPendingWake', 'reconcileTerminalSplitIntent',
     'deferUnresolvedDueFollowUps', 'cancelPendingOutgoingMessages', 'deliverDueSplitSegments',
     'pendingOutgoingDeliveryCandidates', 'recoverPendingDeliveryCandidate', 'applyFollowUpResolutions']) host[name] = methods[name]
   deliveryHost(host)
@@ -98,6 +102,7 @@ function harness(rows: NarrativeIntent[] = []) {
     accept: (value: boolean) => { acceptTransport = value },
     onDelivery: (callback: () => void) => { afterDelivery = callback },
     advance: async (at = now, force = false) => {
+      await methods.runDeferredAdvanceWork.call(host, story.id, at, host.taskGeneration(story.id))
       const result = await methods.advanceUnlocked.call(host, structuredClone(story), at, force)
       assert.deepEqual(errors, []); return result
     },
@@ -277,8 +282,7 @@ for (const status of ['delivered', 'cancelled']) {
 }
 
 for (const status of ['pending', 'completed', 'cancelled'] as const) {
-  test(`outbox recovery respects ${status} split ownership instead of competing with its sender`, async t => {
-    t.mock.timers.enable({ apis: ['Date'], now: now.getTime() })
+  test(`outbox recovery respects ${status} split ownership instead of competing with its sender`, async () => {
     const h = harness([intent(1, 'split-message', 'alice', 5000)])
     h.rows[0].payload.scriptEvent = reference(); h.rows[0].status = status
     const entry = ledgerEntry(); h.entries.push(entry)

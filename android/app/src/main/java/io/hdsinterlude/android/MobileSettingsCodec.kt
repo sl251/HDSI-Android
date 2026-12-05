@@ -20,6 +20,7 @@ class MobileSettingsCodec(private val schema: JSONObject) {
             val allowed = definition.getJSONArray("fields")
             val output = JSONObject()
             for (key in fields.keys()) {
+                if (section == "urge" && key == "proactiveWillingnessThreshold") continue
                 val field = (0 until allowed.length()).map { allowed.getJSONObject(it) }.firstOrNull { it.getString("key") == key }
                     ?: throw IllegalArgumentException("不支持的配置字段：$section.$key")
                 val rawValue = fields.get(key)

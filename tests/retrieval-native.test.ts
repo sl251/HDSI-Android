@@ -14,6 +14,6 @@ test('Kotlin static contract matches generated schema limits, integer checks, en
   for (const text of ['rawValue.trim()', 'field.optInt("maxLength"', '应为整数', '连接编号无效', 'validateRetrievalEndpoint(value)']) assert.ok(codec.includes(text), text)
   for (const text of ['uri.userInfo == null', 'uri.fragment == null', 'uri.host', 'http', 'https']) assert.ok(endpoint.includes(text))
   for (const text of ['models.testRetrieval', 'models.cancelRetrieval', 'retrievalIo.execute', 'models.test']) assert.ok(plugin.includes(text))
-  for (const text of ['modelProbeBusy.compareAndSet', 'modelProbeDone.await', 'killProbeGroup(modelProbeGroup', '15000 + timeout + 5000', 'request.size <= 256 * 1024', 'ModelProbeResult.sanitize', 'HDS_MODEL_PROBE_MAIN', '1.0.1-rc57']) assert.ok(runtime.includes(text), text)
+  for (const text of ['modelProbeBusy.compareAndSet', 'modelProbeDone.await', 'killProbeGroup(modelProbeGroup', '15000 + timeout + 5000', 'request.size <= 256 * 1024', 'ModelProbeResult.sanitize', 'HDS_MODEL_PROBE_MAIN', 'BuildConfig.HDS_VERSION']) assert.ok(runtime.includes(text), text)
   assert.ok(native('ModelProbeResult').includes('vectorDimensions')); assert.doesNotMatch(native('ModelProbeResult'), /put\("(?:apiKey|endpoint|error|url)"/)
 })

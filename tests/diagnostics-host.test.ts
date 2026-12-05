@@ -34,7 +34,7 @@ for (const status of [401, 402, 403, 429]) test(`actual model ${status} explicit
     await host.dispatch('messages.sendLocal', { requestId, content: 'PRIVATE_MESSAGE' })
     if (status === 429) await host.dispatch('messages.sendLocal', { requestId: 'batched-request-429', content: 'PRIVATE_SECOND_MESSAGE' })
     const trace = async () => (await host!.dispatch('diagnostics.messages', { messageId: requestId }) as { events: DiagnosticEvent[] }).events
-    await until(async () => (await trace()).some(event => event.stage === 'processing' && event.outcome === 'settled'))
+    await until(async () => (await trace()).some(event => event.stage === 'delivery' && event.outcome === 'delivered'))
     assert.deepEqual(calls, ['rejected', 'fallback'])
     const events = await trace()
     if (status === 429) assert.ok(events.some(event => event.stage === 'decision' && event.requestIds.includes('batched-request-429')), 'Merged messages share the actual model/decision events')

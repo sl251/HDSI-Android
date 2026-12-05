@@ -5,15 +5,6 @@ import { Config } from '../upstream/hds-interlude/src/index'
 import { InterludeService } from '../upstream/hds-interlude/src/service'
 import { emptyStorySetting, emptyStoryState, type NarrativeDecision, type NarrativeIntent, type WebObservation } from '../upstream/hds-interlude/src/types'
 
-/**
- * Issue #10 回归：proactive-check（intent-due）相位下，模型已按契约把话写进
- * interaction.reply(mode=immediate) 但 proactiveContact 缺失/不规范时——
- *  A. host 合成 send-now 候选：真实风控（容量/日上限/端点）通过则放行投递，
- *     不再以 no-agency-candidate 静默撤回；意愿门对合成候选跳过。
- *  B. 真实风控拦截时照常撤回（真实原因 + 重查），且本轮新写的、指向同一参与
- *     者的模型意图被注入"从未发出"中和注记（summary 尾缀 + payload 标记）。
- */
-
 const now = new Date('2026-10-19T08:29:11.000Z')
 const future = new Date(now.getTime() + 3 * 60 * 60 * 1000)
 
@@ -23,7 +14,7 @@ function proactiveCheckIntent(participantId: string, id: number): NarrativeInten
 }
 
 interface PersistResult {
-  messages: Array<{ participantId: string, content: string, proactiveContactRef?: string }>
+  messages: Array<{ participantId: string, content: string, userInitiated?: boolean, scriptEvent?: { eventId: string } }>
   entries: any[]
   intents: any[]
   reports: string[]
@@ -33,22 +24,23 @@ interface PersistResult {
 
 async function persist(decision: NarrativeDecision, options: {
   phase?: 'intent-due' | 'advance'
-  participantId?: string
-  lastCharacterMessageAt?: Date
-  agency?: Record<string, unknown>
-  dailyContacts?: number
-  endpointBlocked?: boolean
+  history?: Array<{ participantId: string; minutesAgo: number; userInitiated?: boolean }>
+  policy?: { proactivePerTargetDailyCap?: number; minimumRunIntervalMinutes?: number }
+  allowProactive?: boolean
 } = {}): Promise<PersistResult> {
-  const participantId = options.participantId ?? 'alice'
+  const participantId = 'alice'
   const story: any = { id: 's', setting: emptyStorySetting(), state: emptyStoryState(), cursorAt: now }
-  story.state.proactiveContactLog = Array.from({ length: options.dailyContacts ?? 0 }, () => ({ participantId, at: now.toISOString() }))
+  const history = { kind: 'script', metadata: { deliveryActions: options.history?.map((row, index) => ({
+    commitId: 'old', eventId: `old-${index}`, status: 'delivered', participantId: row.participantId,
+    updatedAt: new Date(now.getTime() - row.minutesAgo * 60000).toISOString(), userInitiated: row.userInitiated,
+  })) ?? [] } }
   const entries: any[] = []
   const intents: any[] = []
   const reports: string[] = []
   const rechecks: unknown[] = []
   let intentSeq = 100
   const participants = [
-    { id: participantId, state: options.lastCharacterMessageAt ? { lastCharacterMessageAt: options.lastCharacterMessageAt.toISOString() } : {}, updatedAt: now },
+    { id: participantId, state: {}, updatedAt: now },
     { id: 'bob', state: {}, updatedAt: now },
   ]
   const queryIntents = (query: any, opts?: any) => {
@@ -62,11 +54,12 @@ async function persist(decision: NarrativeDecision, options: {
   const host: any = Object.assign(Object.create(InterludeService.prototype), {
     queues: new Map(), serialScope: new AsyncLocalStorage<string>(), serialWatchdog: new Map(),
     config: {
-      runtime: { ...Config.dict.runtime({}), allowProactiveMessages: true },
+      runtime: { ...Config.dict.runtime({}), allowProactiveMessages: options.allowProactive !== false },
       sharedStory: { maxCrossConversationActions: 8 },
       onebot: { groupChats: [] },
       urge: { enabled: false },
-      agency: { enabled: true, contactMode: 'natural', naturalWillingnessThreshold: 0.15, minimumProactiveIntervalMinutes: 30, ...options.agency },
+      agency: { enabled: false },
+      deliveryPolicy: options.policy,
     },
     participants: async () => participants,
     canHandleParticipant: (participant: any) => participant.id !== 'carol',
@@ -90,11 +83,9 @@ async function persist(decision: NarrativeDecision, options: {
     scheduleDueIntentWake: () => {},
     deferUnresolvedDueFollowUps: async () => {},
     ensureEndpointRegistry: async () => {},
-    resolveMostActiveEndpointId: () => options.endpointBlocked ? 'fixture-endpoint' : undefined,
-    endpointForDelivery: () => ({ reason: 'fixture-endpoint-denied' }),
     dbGet: async (table: string, query: any, opts?: any) => {
       if (table === 'interlude_intent') return queryIntents(query, opts)
-      if (table === 'interlude_script_entry') return entries.filter((entry: any) => entry.id === query?.id)
+      if (table === 'interlude_script_entry') return query?.kind === 'script' ? [history, ...entries.filter(entry => entry.kind === 'script')] : entries.filter(entry => entry.id === query?.id)
       return []
     },
     dbSet: async (table: string, query: any, patch: any) => {
@@ -102,6 +93,7 @@ async function persist(decision: NarrativeDecision, options: {
       if (table === 'interlude_script_entry') Object.assign(entries.find((entry: any) => entry.id === query.id), patch)
     },
     reportOperation: (...args: any[]) => { reports.push(args.slice(4).map(String).join(' ')) },
+    reportCommunicationEvent: () => {},
     reportStandalone: () => {},
     pendingProactiveCount: 0,
     longHorizonSweep: async () => {},
@@ -110,7 +102,7 @@ async function persist(decision: NarrativeDecision, options: {
   const participant: any = options.phase === 'advance' ? null : participants.find(item => item.id === participantId)
   const phase = options.phase ?? 'intent-due'
   const contextIntents = phase === 'intent-due' ? [proactiveCheckIntent(participantId, 900)] : []
-  const result = await host.persistDecision(story, participant, decision, now, now, true, phase, contextIntents)
+  const result = await host.persistDecision(story, participant, decision, now, now, options.allowProactive !== false, phase, contextIntents)
   return { ...result, entries, intents, reports, rechecks, host } as PersistResult
 }
 
@@ -125,47 +117,41 @@ const replyDecision = (extra: Partial<NarrativeDecision> = {}): NarrativeDecisio
   ...extra,
 } as NarrativeDecision)
 
-test('A1: proactive-check 缺 proactiveContact 但回复就绪 → host 合成候选并放行（不再静默撤回）', async () => {
+test('legacy proactive-check keeps a ready reply on the stable delivery ledger without a synthetic candidate', async () => {
   const result = await persist(replyDecision())
   assert.equal(result.messages.length, 1, '已写好的可见回复必须进入投递管线')
   assert.equal(result.messages[0].content, '吃饱了 撑得走不动路')
   assert.equal(result.messages[0].participantId, 'alice')
-  assert.ok(result.messages[0].proactiveContactRef, '合成放行的主动联系必须预记配额 ref')
-  assert.ok(result.reports.some(line => line.includes('候选由 host 合成')), '审计日志必须标记合成候选')
-  assert.ok(result.reports.some(line => line.includes('立即联系')), '风控全过应判定为立即联系')
+  assert.equal(result.messages[0].userInitiated, false)
   assert.equal(result.entries.filter((entry: any) => entry.kind === 'outgoing-delivery-failed').length, 0, '不得出现撤回账目')
   const script = result.entries.find((entry: any) => entry.kind === 'script')
-  assert.ok(script.metadata.deliveryActions.every((action: any) => action.status !== 'cancelled'), '账本不得有 cancelled')
+  assert.equal(script.metadata.deliveryActions.find((action: any) => action.eventId === result.messages[0].scriptEvent?.eventId)?.status, 'pending')
   // B 不触发：没有撤回就不该有中和注记
   assert.equal(result.intents.filter((intent: any) => intent.summary.includes('从未发出')).length, 0)
 })
 
-test('A2: 真实风控（安全间隔）拦截 → 撤回带真实原因 + 安排重查 + 同轮意图注入中和注记', async () => {
-  const result = await persist(replyDecision(), { lastCharacterMessageAt: new Date(now.getTime() - 10 * 60 * 1000) })
+test('stable interval policy cancels the action and annotates only the new target intents', async () => {
+  const result = await persist(replyDecision(), { policy: { minimumRunIntervalMinutes: 30 }, history: [{ participantId: 'alice', minutesAgo: 10 }] })
   assert.deepEqual(result.messages, [], '风控拦截时仍不得投递')
   const failed = result.entries.filter((entry: any) => entry.kind === 'outgoing-delivery-failed')
   assert.equal(failed.length, 1, '撤回必须留痕')
-  assert.match(failed[0].metadata.reason, /blocked-by-agency-capacity:minimum-proactive-interval/, '撤回原因必须是真实风控而非 no-agency-candidate')
-  assert.ok(result.rechecks.length === 1, '容量拦截应安排重查而非让动机链静默死亡')
+  assert.equal(failed[0].metadata.reason, 'policy-run-interval')
+  assert.equal(result.rechecks.length, 0)
   // B：同参与者的新意图被中和，其他参与者的意图不动
   const poisoned = result.intents.find((intent: any) => intent.participantId === 'alice')
   const untouched = result.intents.find((intent: any) => intent.participantId === 'bob')
   assert.match(poisoned.summary, /从未发出/, '同轮同参与者的意图必须携带未发送注记')
-  assert.equal(poisoned.payload.sendWithdrawnTurn, 'blocked-by-agency-capacity:minimum-proactive-interval')
+  assert.equal(poisoned.payload.sendWithdrawnTurn, 'policy-run-interval')
   assert.doesNotMatch(untouched.summary, /从未发出/, '无关参与者的意图不得被注记')
   assert.equal(untouched.payload.sendWithdrawnTurn, undefined)
   // 注记幂等
-  await result.host.annotateWithdrawnTurnIntents({ id: 's', setting: {} }, 100, new Set(['alice']), 'blocked-by-agency-capacity:minimum-proactive-interval', now)
+  await result.host.annotateWithdrawnTurnIntents({ id: 's', setting: {} }, 100, new Set(['alice']), 'policy-run-interval', now)
   assert.equal(poisoned.summary.split('从未发出').length - 1, 1, '重复调用不得叠加尾缀')
 })
 
-test('A3: 参与者不在白名单 → 合成失败，回落既有 no-agency-candidate 撤回（旧行为保留）', async () => {
-  const result = await persist(replyDecision(), { participantId: 'carol' })
+test('the global gate still suppresses a ready legacy proactive reply', async () => {
+  const result = await persist(replyDecision(), { allowProactive: false })
   assert.deepEqual(result.messages, [])
-  const failed = result.entries.filter((entry: any) => entry.kind === 'outgoing-delivery-failed')
-  assert.equal(failed.length, 1)
-  assert.equal(failed[0].metadata.reason, 'no-agency-candidate')
-  assert.ok(result.reports.some(line => line.includes('候选由 host 合成')) === false, '白名单外不得合成')
 })
 function makeHost(options: { failCreate?: boolean } = {}) {
   const creations: Array<{ table: string, data: any }> = []
@@ -210,13 +196,12 @@ test('A2: persist=false 返回内存占位对象（id:0），不触库', async (
 })
 
 
-test('backport synthesis keeps explicit let-go/recheck, missing window and global disable gates', async () => {
+test('retired candidate fields do not override a script-bound reply', async () => {
   for (const outcome of ['let-go', 'recheck-later']) {
     const result = await persist(replyDecision({ proactiveContact: { participantId: 'alice', origin: 'life-event', motive: 'neutral contact', disclosure: 'ordinary', outcome, willingness: 1 } as any }))
-    assert.deepEqual(result.messages, []); assert.ok(!result.reports.some(line => line.includes('候选由 host 合成')))
+    assert.equal(result.messages.length, 1)
   }
-  for (const decision of [replyDecision({ agencyWindow: undefined }), replyDecision({ agencyWindow: { activityLoad: 'free', privacy: 'private', deviceAccess: 'unavailable', validUntil: future.toISOString(), basis: 'no device' } })]) assert.deepEqual((await persist(decision)).messages, [])
-  assert.deepEqual((await persist(replyDecision(), { agency: { enabled: false } })).messages, [])
+  assert.equal((await persist(replyDecision({ agencyWindow: undefined }))).messages.length, 1)
 })
 test('withdrawal annotations select only new pending intents in the same story and participants', async () => {
   const rows = [
@@ -231,19 +216,11 @@ test('withdrawal annotations select only new pending intents in the same story a
   assert.equal(rows.filter(row => row.summary.includes('从未发出')).length, 1); assert.equal(rows[0].status, 'pending')
 })
 
-test('dropped-only advance remains the observed upstream scope: audit without annotating turn intents', async () => {
-  const result = await persist(replyDecision({ script: '她继续收拾房间。', interaction: undefined, crossConversationActions: [{ participantId: 'alice', mode: 'immediate', content: '在吗', willingness: 0 }] as any }), { phase: 'advance' })
-  assert.ok(result.entries.some(entry => entry.kind === 'outgoing-delivery-failed'))
-  assert.ok(result.intents.every(intent => !intent.payload?.sendWithdrawnTurn))
-})
-
-
 test('advance withdrawal annotates only the target participant new intents and preserves authored script', async () => {
   const script = '她拿起手机，<say id="contact">在吗</say>。'
   const result = await persist(replyDecision({ script, interaction: undefined,
     crossConversationActions: [{ participantId: 'alice', mode: 'immediate', actionId: 'contact', content: '在吗', willingness: 1 }],
-    proactiveContact: { participantId: 'alice', origin: 'life-event', motive: 'neutral contact', disclosure: 'ordinary', outcome: 'let-go', willingness: 1 },
-  }), { phase: 'advance' })
+  }), { phase: 'advance', policy: { proactivePerTargetDailyCap: 1 }, history: [{ participantId: 'alice', minutesAgo: 30 }] })
   assert.deepEqual(result.messages, [])
   assert.ok(result.entries.some(entry => entry.kind === 'outgoing-delivery-failed'))
   assert.ok(result.intents.find(intent => intent.participantId === 'alice').payload.sendWithdrawnTurn)
@@ -252,11 +229,11 @@ test('advance withdrawal annotates only the target participant new intents and p
 })
 
 
-test('host-synthesized proactive candidate still obeys daily cap and endpoint policy', async () => {
-  const capped = await persist(replyDecision(), { dailyContacts: 3 })
+test('daily cap uses the target ledger without charging a user-initiated reply', async () => {
+  const policy = { proactivePerTargetDailyCap: 1 }
+  const history = [{ participantId: 'alice', minutesAgo: 10, userInitiated: true }, { participantId: 'bob', minutesAgo: 20 }]
+  const capped = await persist(replyDecision(), { policy, history: [...history, { participantId: 'alice', minutesAgo: 30 }] })
   assert.deepEqual(capped.messages, [])
-  assert.ok(capped.entries.some(entry => entry.metadata?.reason === 'proactive-daily-cap'))
-  const blocked = await persist(replyDecision(), { endpointBlocked: true })
-  assert.deepEqual(blocked.messages, [])
-  assert.ok(blocked.entries.some(entry => entry.metadata?.reason === 'blocked-by-agency-endpoint:fixture-endpoint-denied'))
+  assert.ok(capped.entries.some(entry => entry.metadata?.reason === 'policy-daily-cap'))
+  assert.equal((await persist(replyDecision(), { policy, history })).messages.length, 1)
 })

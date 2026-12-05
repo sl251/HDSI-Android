@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { OpenAICompatibleNarrator, type ModelConfig } from '../upstream/hds-interlude/src/narrator'
+import { ProviderResponseError } from '../upstream/hds-interlude/src/provider-response'
 import { emptyStorySetting, emptyStoryState, type NarrativeRequest } from '../upstream/hds-interlude/src/types'
 import { mobileModelConfig } from '../runtime/model-config'
 import { mobileRetryFilter } from '../runtime/model-retry'
@@ -14,6 +14,7 @@ function request(): NarrativeRequest {
     from: now, now, participant: null, participants: [], shareParticipantDetails: false, dueIntents: [], activeConsequences: [], supersededIntents: [], recentEntries: [], memories: [], images: [], audio: [], userMessage: '你好' }
 }
 const response = (content = '{"script":"正文"}') => ({ choices: [{ message: { content } }] })
+const truncated = () => ({ choices: [{ message: { content: '{"script":' }, finish_reason: 'length' }] })
 const httpError = (status: number, headers: unknown = {}) => Object.assign(new Error(`HTTP ${status}`), { response: { status, headers } })
 function fixture(post: (body: any, call: number) => unknown, options: Record<string, unknown> = {}) {
   const providers = ['first', 'second'].map(id => ({ id, label: id, model: id, preset: 'custom', protocol: 'chat-completions' as const, endpoint: 'https://example.com/v1/chat/completions', enabled: true, credentialPresent: false, useForMain: true, useForCompaction: true, useForAlter: true }))
@@ -25,15 +26,19 @@ function fixture(post: (body: any, call: number) => unknown, options: Record<str
   return { narrator, config, calls, cooldown: (narrator as any).cooldownUntil as Map<string, number> }
 }
 
-test('P0 timeout retries once and succeeds with identical payload; defaults and vision agree', async () => {
-  const f = fixture((_body, call) => { if (call === 1) throw new Error('request timeout'); return response() })
+test('P0 timeout retries with identical payload under the shared deadline; defaults and vision agree', async t => {
+  let now = 1000
+  t.mock.method(Date, 'now', () => now)
+  const f = fixture((_body, call) => { if (call === 1) { now += 100; throw new Error('request timeout') } return response() })
   assert.equal((await f.narrator.decide(request())).script, '正文')
   assert.equal(f.config.mainTimeout, 90000)
   assert.equal(f.config.mobileTurnDeadlineMs, 240000)
   assert.equal(f.config.failover.maxAttemptsPerProvider, 2)
   assert.equal(f.config.mainStreamingMode, 'off')
   assert.equal(f.calls.length, 2)
-  assert.deepEqual(f.calls[0], f.calls[1])
+  assert.deepEqual(f.calls[0].body, f.calls[1].body)
+  assert.equal(f.calls[0].url, f.calls[1].url)
+  assert.deepEqual(f.calls[1].transport, { ...f.calls[0].transport, timeout: 89900 })
   assert.equal(f.cooldown.size, 0)
   for (const enabled of [undefined, false, true]) {
     const config = mobileModelConfig({ endpoint: 'https://example.com/v1', model: 'm', modelOptions: { failoverEnabled: enabled } })
@@ -88,7 +93,7 @@ test('P0 budget exhausted at attempt 2 aborts all providers without cooldown pol
 
 for (const error of [Object.assign(new Error('预算耗尽'), { code: 'HDS_MOBILE_BUDGET' }), new Error('context disposed'), new Error('cannot create effect on inactive context')]) {
   test(`P0 uncapped retry rethrows ${error.message} without further attempts or cooldown`, async () => {
-    const f = fixture((_body, call) => { if (call === 1) return response('incomplete JSON'); throw error })
+    const f = fixture((_body, call) => { if (call === 1) return truncated(); throw error })
     await assert.rejects(f.narrator.decide(request()), failure => failure === error)
     assert.equal(f.calls.length, 2)
     assert.ok(!('max_tokens' in f.calls[1].body)); assert.equal(f.cooldown.size, 0)
@@ -99,9 +104,10 @@ test('P0 early reply committed during uncapped retry prevents another generation
   const f = fixture(() => response())
   let generations = 0, visible = 0
   const attempts: number[] = []
-  ;(f.narrator as any).requestProvider = async (_provider: unknown, input: NarrativeRequest, _overrides: unknown, _usages: unknown, _task: string, attempt: number) => {
-    attempts.push(attempt)
-    if (++generations === 1) throw new Error('invalid JSON')
+  ;(f.narrator as any).requestProvider = async (_provider: unknown, input: NarrativeRequest, overrides: { attemptIndex: number; maxTokens: number }) => {
+    attempts.push(overrides.attemptIndex)
+    if (++generations === 1) throw new ProviderResponseError('budget-truncated', 'truncated', 'length')
+    assert.equal(overrides.maxTokens, 0)
     await input.onEarlyReply!({ content: '已送达' } as any)
     throw new Error('stream failed')
   }
@@ -125,7 +131,7 @@ test('P0 committed early reply is classified as abort by the runtime filter', as
 for (const uncapped of [false, true]) test(`P0 turn deadline aborts before ${uncapped ? 'uncapped retry' : 'attempt 2'}`, async t => {
   let now = 1000
   t.mock.method(Date, 'now', () => now)
-  const f = fixture(() => { now += 240001; if (uncapped) return response('incomplete JSON'); throw new Error('timeout') })
+  const f = fixture(() => { now += 240001; if (uncapped) return truncated(); throw new Error('timeout') })
   await assert.rejects(f.narrator.decide(request()), (error: any) => error.code === 'HDS_MOBILE_TURN_DEADLINE')
   assert.equal(f.calls.length, 1); assert.equal(f.cooldown.size, 0)
 })
@@ -138,7 +144,7 @@ test('P0 explicit abort hook terminates the whole turn without cooldown', async 
 })
 
 test('P0 final uncapped error controls deterministic cooldown exemption', async () => {
-  const f = fixture((body, call) => { if (body.model === 'second') return response(); if (call === 1) return response('incomplete JSON'); throw httpError(401) })
+  const f = fixture((body, call) => { if (body.model === 'second') return response(); if (call === 1) return truncated(); throw httpError(401) })
   await f.narrator.decide(request())
   assert.deepEqual(f.calls.map(call => call.body.model), ['first', 'first', 'second'])
   assert.equal(f.cooldown.size, 0)
@@ -153,18 +159,26 @@ test('P0 user-initiated due retry preserves foreground budget exemption; backgro
   assert.deepEqual(foreground, [true, false]); assert.equal(f.calls.length, 1); assert.equal(f.cooldown.size, 0)
 })
 
-test('P0 unset hook retains legacy retries, cooldown and byte-for-byte transport', async () => {
+test('P0 unset hook retains stable retries, cooldown and unchanged request bodies', async () => {
   const f = fixture((_body, call) => { if (call <= 2) throw httpError(401); return response() })
   delete f.config.mobileRetryFilter; delete f.config.mobileTurnDeadlineMs
   await f.narrator.decide(request())
   assert.deepEqual(f.calls.map(call => call.body.model), ['first', 'first', 'second'])
   assert.deepEqual([...f.cooldown.keys()], ['first'])
-  // Captured from the pre-P0 narrator with this exact fixture/configuration.
-  assert.equal(createHash('sha256').update(JSON.stringify(f.calls)).digest('hex'), '62391327a234b69b2fab3f7d7d534461b81d8422bd18edc6f53b372227a44bfb')
+  assert.deepEqual(f.calls[0].body, f.calls[1].body)
+  assert.deepEqual(f.calls[2].body, { ...f.calls[0].body, model: 'second' })
+})
+
+test('P0 malformed JSON without a length finish never grants uncapped recovery', async () => {
+  const f = fixture((_body, call) => call === 1 ? response('{"script":') : response())
+  await f.narrator.decide(request())
+  assert.equal(f.calls.length, 2)
+  assert.ok(f.calls[0].body.max_tokens > 0)
+  assert.equal(f.calls[1].body.max_tokens, f.calls[0].body.max_tokens)
 })
 
 test('P0 built host contains retry hook, attempt diagnostics and guarded fallback', () => {
   const built = readFileSync('runtime/generated/host.cjs', 'utf8')
-  for (const marker of ['mobileRetryFilter', 'HDS_MOBILE_TURN_DEADLINE', 'mobileModelEventCount', 'mobileModelEventStart', 'mobileForeground']) assert.ok(built.includes(marker), marker)
+  for (const marker of ['mobileRetryFilter', 'HDS_MOBILE_TURN_DEADLINE', 'diagnosticModelAttempts', 'modelAttemptsBefore', 'mobileForeground']) assert.ok(built.includes(marker), marker)
   assert.match(built, /diagnosticCall\("model"[\s\S]{0,350}attempt/)
 })

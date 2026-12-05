@@ -31,11 +31,11 @@ const waitFor = async (check: () => boolean | Promise<boolean>) => {
 }
 
 test('M3 build overlay is idempotent and fails on unknown upstream; upstream files stay untouched', () => {
-  const source = readFileSync('upstream/hds-interlude/src/service.ts', 'utf8')
+  const source = readFileSync('upstream/hds-interlude/src/delivery/pipeline.ts', 'utf8')
   const overlaid = withOneBotVoice(source)
   assert.equal(withOneBotVoice(overlaid), overlaid)
   assert.throws(() => withOneBotVoice(source.replace("'private-session-send'", "'changed-send'")), /unknown\/ambiguous anchor/)
-  assert.equal(readFileSync('upstream/hds-interlude/src/service.ts', 'utf8'), source)
+  assert.equal(readFileSync('upstream/hds-interlude/src/delivery/pipeline.ts', 'utf8'), source)
 })
 
 test('M3 real WASM encoder supports TTS WAV rates and stereo without subprocesses; SILK decodes to audible PCM', { timeout: 20000 }, async () => {
@@ -114,7 +114,7 @@ test('M3 real HDS + OneBot private/group record delivery, final willingness, sha
     models.push(body)
     const decision = { script: '星禾拿起手机，开心地回复朋友。', ...(groupTurn
       ? { groupReply: { mode: 'immediate', content: '大家今天真开心。' }, interaction: { seen: true, reply: { mode: 'none' } } }
-      : { interaction: { seen: true, reply: { mode: 'immediate', content: '今天真开心。' } } }), voice: { willingness } }
+      : { interaction: { seen: true, reply: { mode: 'immediate', content: '今天真开心。', bubbleDelaySeconds: [0] } } }), voice: { willingness } }
     if (body.stream) { res.setHeader('Content-Type', 'text/event-stream'); res.end(`data: ${JSON.stringify({ choices: [{ delta: { content: JSON.stringify(decision) } }] })}\n\ndata: [DONE]\n\n`) }
     else res.end(JSON.stringify({ choices: [{ message: { content: JSON.stringify(decision) } }] }))
   })

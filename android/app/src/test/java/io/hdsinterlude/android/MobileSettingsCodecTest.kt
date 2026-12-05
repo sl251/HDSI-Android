@@ -37,10 +37,21 @@ class MobileSettingsCodecTest {
     }
     @Test fun migrationAndRoundTrip() {
         assertEquals(120, codec().normalize(JSONObject()).getInt("backgroundLimit"))
-        val source = JSONObject("""{"backgroundLimit":45,"sections":{"urge":{"enabled":true,"frequency":"low"},"runtime":{"conversationFollowUpMinutes":[8,25]},"agency":{"contactMode":"balanced"}}}""")
+        val source = JSONObject("""{"backgroundLimit":45,"sections":{"urge":{"enabled":true,"frequency":"low","proactiveWillingnessThreshold":0.6},"runtime":{"conversationFollowUpMinutes":[8,25],"contextEntryMode":"auto"},"agency":{"contactMode":"balanced"}}}""")
         val saved = codec().normalize(source)
         assertEquals(saved.toString(), codec().normalize(saved).toString())
         assertEquals("low", saved.getJSONObject("sections").getJSONObject("urge").getString("frequency"))
+        assertEquals(false, saved.getJSONObject("sections").getJSONObject("urge").has("proactiveWillingnessThreshold"))
+        assertEquals("auto", saved.getJSONObject("sections").getJSONObject("runtime").getString("contextEntryMode"))
+    }
+    @Test fun deliveryPolicyRoundTripsWithinTheStableSchema() {
+        val policy = JSONObject().put("proactivePerTargetDailyCap", 8).put("minimumRunIntervalMinutes", 30)
+        val source = JSONObject().put("sections", JSONObject().put("deliveryPolicy", policy))
+        assertEquals(policy.toString(), codec().normalize(source).getJSONObject("sections").getJSONObject("deliveryPolicy").toString())
+        for (invalid in listOf(-1, 1.5, 201, "5")) {
+            policy.put("proactivePerTargetDailyCap", invalid)
+            assertThrows(IllegalArgumentException::class.java) { codec().normalize(source) }
+        }
     }
     @Test fun rejectsUnsafeOrInvalidConfiguration() {
         for (json in listOf("""{"sections":{"model":{"apiKey":"secret"}}}""", """{"sections":{"qzone":{"enabled":true}}}""", """{"backgroundLimit":-1}""", """{"sections":{"urge":{"frequency":"bad"}}}""", """{"sections":{"agency":{"enabled":"true"}}}""", """{"sections":{"runtime":{"conversationFollowUpMinutes":[0,241]}}}""")) {

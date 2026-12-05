@@ -2,9 +2,9 @@ import React, { useEffect, useRef, useState } from 'react'
 import schema from '../../packages/contracts/mobile-config.schema.json'
 import type { MobileConfig, NativeBridge } from '../../packages/contracts'
 
-const names: Record<string, string> = { runtime: '固定节奏', urge: '弹性推进', agency: '主动联系', schedulePreplan: '日程预排', timelineDirector: '时间导演', chatActions: 'QQ 聊天动作', alterSystem: '情绪变化', memory: '记忆整理', embedding: '长期记忆向量检索', weather: '天气', worldSeeder: '世界事件', longHorizon: '长线叙事' }
+const names: Record<string, string> = { runtime: '固定节奏', urge: '弹性推进', agency: '主动联系（旧版兼容）', deliveryPolicy: '主动联系额度', schedulePreplan: '日程预排', timelineDirector: '时间导演', chatActions: 'QQ 聊天动作', alterSystem: '情绪变化', memory: '记忆整理', embedding: '长期记忆向量检索', weather: '天气', worldSeeder: '世界事件', longHorizon: '长线叙事' }
 const expressions: Record<string, string> = { like: '赞', smile: '微笑', laugh: '笑', heart: '爱心', surprised: '惊讶', sad: '难过', angry: '生气', sweat: '流汗', awkward: '尴尬' }
-const choices: Record<string, string> = { low: '低频', medium: '中频', high: '高频', custom: '自定义（沿用中频）', strict: '严格', natural: '自然', balanced: '平衡', stable: '稳定规律', contextual: '阶段例外', granular: '少量变化', subtle: '轻微', moderate: '适中', strong: '较强' }
+const choices: Record<string, string> = { fixed: '固定', auto: '自适应', low: '低频', medium: '中频', high: '高频', custom: '自定义（沿用中频）', strict: '严格', natural: '自然', balanced: '平衡', stable: '稳定规律', contextual: '阶段例外', granular: '少量变化', subtle: '轻微', moderate: '适中', strong: '较强' }
 // Short labels keep the imported controls usable on a phone. Schema descriptions
 // remain the accessible names and the source of validation/defaults.
 const compactFields: Record<string, string> = {
@@ -70,7 +70,7 @@ export function LifeSettings({ value = {}, change, bridge, healthy, native, noti
     } catch (error) { setPreview(null); notify(error instanceof Error ? error.message : '检查预设失败') }
     finally { setWorking(false) }
   }
-  const areas: Record<string, string[]> = { daily: ['agency', 'alterSystem'], advanced: ['runtime', 'urge', 'chatActions', 'schedulePreplan', 'timelineDirector', 'memory', 'worldSeeder', 'longHorizon', 'weather'], world: ['schedulePreplan', 'timelineDirector', 'memory', 'worldSeeder', 'longHorizon', 'weather'], system: [] }
+  const areas: Record<string, string[]> = { daily: ['agency', 'deliveryPolicy', 'alterSystem'], advanced: ['runtime', 'urge', 'chatActions', 'schedulePreplan', 'timelineDirector', 'memory', 'worldSeeder', 'longHorizon', 'weather'], world: ['schedulePreplan', 'timelineDirector', 'memory', 'worldSeeder', 'longHorizon', 'weather'], system: [] }
   const selectedSections = schema.sections.filter(section => !['embedding', 'rerank'].includes(section.key) && (!area || areas[area].includes(section.key)))
   return <section className="life-settings accordion">
     {!area && <h2>生活节奏与表达</h2>}

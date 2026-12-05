@@ -4,9 +4,10 @@ import { validateRetrievalEndpoint } from '../upstream/hds-interlude/src/model-r
 
 // This is the supported surface, not a second copy of upstream defaults/types.
 export const supportedFields: Record<string, string[]> = {
-  runtime: ['userMessageDebounceSeconds', 'minimumFollowUpCommitmentSeconds', 'sweepIntervalMinutes', 'autoAdvanceIntervalMinutes', 'autoAdvanceJitterMinutes', 'conversationFollowUpMinutes', 'conversationFollowUpJitterMinutes'],
-  urge: ['enabled', 'frequency', 'proactiveWillingnessThreshold'],
+  runtime: ['userMessageDebounceSeconds', 'minimumFollowUpCommitmentSeconds', 'sweepIntervalMinutes', 'autoAdvanceIntervalMinutes', 'autoAdvanceJitterMinutes', 'conversationFollowUpMinutes', 'conversationFollowUpJitterMinutes', 'contextEntryMode'],
+  urge: ['enabled', 'frequency'],
   agency: ['enabled', 'contactMode', 'maxWindowMinutes', 'minimumProactiveIntervalMinutes', 'naturalWillingnessThreshold', 'naturalMinimumIntervalMinutes', 'proactiveDailyCap'],
+  deliveryPolicy: ['proactivePerTargetDailyCap', 'minimumRunIntervalMinutes'],
   schedulePreplan: ['enabled', 'horizonDays', 'variationLevel', 'candidateActivationProbability', 'candidateRevealMinutes', 'reviewAfterLocalHour', 'anchorAutoAdvance'],
   timelineDirector: ['enabled'],
   chatActions: ['enabled', 'quoteReply', 'messageReactions', 'nativeFaces', 'allowedReactions', 'allowedNativeFaces', 'expressionThreshold'],
@@ -19,6 +20,7 @@ export const supportedFields: Record<string, string[]> = {
   weather: ['enabled', 'latitude', 'longitude', 'autoFromLocation', 'skipFantasyWorld', 'cadenceMinutes'],
 }
 export type MobileConfig = { sections?: Record<string, Record<string, unknown>>; backgroundLimit?: number }
+const integerFields = ['timeout', 'dimensions', 'topN', 'proactivePerTargetDailyCap', 'minimumRunIntervalMinutes']
 // rc56 exposes Embedding under model; providerId remains a supported legacy
 // routing key in its defaults/types, but is absent from the visible schema.
 function sectionSchema(key: string) {
@@ -38,8 +40,9 @@ export function mobileSchema() {
     return { key, description: section.meta.description, fields: fields.map(name => {
       const field = section.dict[name]
       if (!field) throw new Error(`Unsupported upstream field ${key}.${name}`)
-      return { key: name, type: field.type, default: field.meta.default ?? section.meta.default?.[name], description: field.meta.description,
-        min: field.meta.min, max: field.meta.max, step: ['timeout', 'dimensions', 'topN'].includes(name) ? 1 : field.meta.step,
+      return { key: name, type: field.type, default: field.meta.default ?? section.meta.default?.[name], description: name === 'contextEntryMode'
+        ? '上下文预算：固定沿用原有条目与时间窗；自适应根据对话密度调整，最多 20 条。' : field.meta.description,
+        min: field.meta.min, max: field.meta.max, step: integerFields.includes(name) ? 1 : field.meta.step,
         maxLength: field.type === 'string' ? name === 'endpoint' ? 2048 : name === 'model' ? 256 : 64 : undefined, options: field.list?.map((item: any) => item.value),
         itemOptions: field.inner?.list?.map((item: any) => item.value),
         itemMin: field.inner?.meta?.min, itemMax: field.inner?.meta?.max }
@@ -56,6 +59,7 @@ export function normalizeMobileConfig(value: MobileConfig = {}): Required<Mobile
     if (!supportedFields[section] || !fields || typeof fields !== 'object' || Array.isArray(fields)) throw new Error(`不支持的配置分区：${section}`)
     const output: Record<string, unknown> = {}
     for (const [key, item] of Object.entries(fields)) {
+      if (section === 'urge' && key === 'proactiveWillingnessThreshold') continue
       if (!supportedFields[section].includes(key)) throw new Error(`不支持的配置字段：${section}.${key}`)
       if (key === 'conversationFollowUpMinutes' && (!Array.isArray(item) || item.length > 12)) throw new Error('补写时间点最多 12 个')
       let normalized = item
@@ -70,7 +74,7 @@ export function normalizeMobileConfig(value: MobileConfig = {}): Required<Mobile
           try { validateRetrievalEndpoint(normalized as string) } catch { throw new Error(`${section}.${key} 应为 HTTP(S) 地址，不含凭据或片段`) }
         }
       }
-      if (['timeout', 'dimensions', 'topN'].includes(key) && !Number.isInteger(item)) throw new Error(`${section}.${key} 应为整数`)
+      if (integerFields.includes(key) && !Number.isInteger(item)) throw new Error(`${section}.${key} 应为整数`)
       output[key] = sectionSchema(section).dict[key](normalized)
     }
     sections[section] = output
@@ -82,13 +86,13 @@ export function mapMobileConfig(value: MobileConfig | undefined, autoAdvance: bo
   const urge = Boolean(sections.urge?.enabled)
   return {
     ...sections,
-    // Materialize supported rc56 defaults, including the mobile memory budget.
     ...Object.fromEntries(mobileSchema().sections.filter(section => ['schedulePreplan', 'timelineDirector', 'memory', 'worldSeeder', 'longHorizon', 'weather'].includes(section.key)).map(section => [section.key, {
       ...Object.fromEntries(section.fields.map(field => [field.key, field.default])), ...sections[section.key],
     }])),
     runtime: { ...sections.runtime, autoCreate: true, autoAdvanceEnabled: autoAdvance, allowProactiveMessages: autoAdvance,
       userMessageDebounceSeconds: sections.runtime?.userMessageDebounceSeconds ?? 1, typingMaxDelaySeconds: 12,
-      contextEntryLimit: 20, contextTimeWindowMinutes: 10,
+      contextEntryMode: sections.runtime?.contextEntryMode ?? 'fixed', contextEntryLimit: 20, contextTimeWindowMinutes: 10,
+      contextEntry: { private: { tiers: { low: 20, advance: 20 } }, group: { tiers: { low: 20, advance: 20 } } },
       conversationFollowUpMinutes: !autoAdvance || urge ? [] : sections.runtime?.conversationFollowUpMinutes ?? [10, 20] },
     urge: { ...sections.urge, enabled: autoAdvance && urge },
     agency: { ...sections.agency, enabled: autoAdvance && Boolean(sections.agency?.enabled) },
