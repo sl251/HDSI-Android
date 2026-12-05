@@ -375,7 +375,7 @@ try {
   await page.screenshot({ path: 'artifacts/preview9.1-m4/space-home.png', fullPage: true })
   await page.getByRole('button', { name: /^备份、诊断与帮助/ }).click()
   const backHeader = await page.locator('.subpage-back-button[aria-label="返回空间"]').boundingBox()
-  const titleHeading = await page.locator('.subpage-heading-copy h1').boundingBox()
+  const titleHeading = await page.locator('.subpage-heading h1').boundingBox()
   assert.ok(backHeader && titleHeading && backHeader.x < titleHeading.x && backHeader.width <= 48, 'Compact top-left back icon button precedes heading')
   assert.equal(await page.evaluate(() => window.hdsHandleBack()), true)
   await page.locator('.space-home').waitFor()
