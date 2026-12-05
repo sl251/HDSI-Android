@@ -1,17 +1,17 @@
 export const spaceEntries = [
-  { key: 'world', label: '角色与故事', title: '角色与故事' },
-  { key: 'avatar', label: '角色形象与视觉', title: '角色形象与视觉' },
+  { key: 'world', label: '角色与故事', caption: '角色库、修改人设、故事设定与记忆', title: '角色与故事' },
+  { key: 'avatar', label: '角色形象与视觉', caption: '头像生成、固定外观、参考图与自主生图', title: '角色形象与视觉' },
   { key: 'visual', label: '角色视觉档案', title: '角色形象与视觉' },
-  { key: 'chat', label: '聊天与输入', title: '聊天与输入' },
-  { key: 'voice', label: '角色语音与音色', title: '角色语音与音色' },
-  { key: 'life', label: '持续生活', title: '持续生活' },
-  { key: 'models', label: '模型与任务分工', title: '模型与任务分工' },
+  { key: 'chat', label: '聊天与输入', caption: '回车发送、流式回复、消息合并与表情包', title: '聊天与输入' },
+  { key: 'voice', label: '角色语音与音色', caption: '角色说话的音色、合成与用量', title: '角色语音与音色' },
+  { key: 'life', label: '持续生活', caption: '主动联系、情绪天气与后台运行', title: '持续生活' },
+  { key: 'models', label: '模型与任务分工', caption: '服务连接、模型指派、检索与高级节奏', title: '模型与任务分工' },
   { key: 'tasks', label: '任务分工', title: '模型与任务分工' },
   { key: 'advanced', label: '高级设置', title: '模型与任务分工' },
-  { key: 'media', label: '语音识别与生图', title: '语音识别与生图' },
-  { key: 'appearance', label: '界面个性化与通知', title: '界面个性化与通知' },
+  { key: 'media', label: '语音识别与生图', caption: '独立服务、免费渠道与模型', title: '语音识别与生图' },
+  { key: 'appearance', label: '界面个性化与通知', caption: '壁纸、字体、阅读样式与消息提醒', title: '界面个性化与通知' },
   { key: 'notifications', label: '消息通知', title: '界面个性化与通知' },
-  { key: 'system', label: '备份、诊断与帮助', title: '备份、诊断与帮助' },
+  { key: 'system', label: '备份、诊断与帮助', caption: '存档、消息诊断、组件维护与引导', title: '备份、诊断与帮助' },
 ] as const
 export type SpacePage = typeof spaceEntries[number]['key']
 

@@ -15,7 +15,7 @@ export interface WakeStageProps {
 }
 
 export function WakeStage({
-  avatar, characterName, runtime, transitioning, runtimeLabel,
+  active, avatar, characterName, runtime, transitioning, runtimeLabel,
   wakeActionLabel, chatWakeDisabled, triggerPrimaryWake, cancelInstall,
 }: WakeStageProps) {
   return (
@@ -40,6 +40,7 @@ export function WakeStage({
           <span className="wake-card-avatar" aria-hidden="true" data-initial={avatar ? undefined : (characterName || '此').slice(0, 1)}>
             {avatar && <img src={avatar} alt="" />}
           </span>
+          {active && characterName && <h2 className="wake-card-name">{characterName}</h2>}
           <div className="wake-hero">
             <span className="wake-aura-glow" aria-hidden="true" />
             <button

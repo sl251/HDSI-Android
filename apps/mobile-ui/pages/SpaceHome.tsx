@@ -52,21 +52,24 @@ export function SpaceHome({ wake, wakeStatusNote, busy, sending, healthy, rest, 
         <div className="space-grid">
           {section.keys.map(key => {
             const item = spaceEntries.find(entry => entry.key === key)!
+            const caption = 'caption' in item ? item.caption : null
             const guideRef = key === 'models' ? onboardingTargets.models : key === 'system' ? onboardingTargets.help : undefined
             return (
               <button
                 ref={guideRef as RefObject<HTMLButtonElement> | undefined}
                 className="settings-entry"
                 key={item.key}
+                aria-label={item.label}
+                aria-describedby={caption ? 'space-entry-desc-' + key : undefined}
                 onClick={() => openSpace(item.key, 1)}
               >
-                <span>{item.label}</span>
+                <span><span>{item.label}</span>{caption && <small id={'space-entry-desc-' + key}>{caption}</small>}</span>
               </button>
             )
           })}
           {section.includeInbox && (
-            <button className="settings-entry" onClick={() => openInbox('space', 1)}>
-              <span>外部连接与信箱{inboxUnread > 0 && <small>{inboxUnread} 条未读</small>}</span>
+            <button className="settings-entry" aria-label={inboxUnread > 0 ? `外部连接与信箱 · ${inboxUnread} 条未读` : '外部连接与信箱'} aria-describedby="space-entry-desc-inbox" onClick={() => openInbox('space', 1)}>
+              <span>外部连接与信箱<small id="space-entry-desc-inbox">来信、QQ 接入与会话管理</small>{inboxUnread > 0 && <small>{inboxUnread} 条未读</small>}</span>
             </button>
           )}
         </div>

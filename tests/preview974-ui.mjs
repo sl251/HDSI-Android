@@ -164,7 +164,8 @@ try {
   // =========================================================================
   const wakeCard = page.locator('.chat-wake-stage .wake-glass-card')
   await wakeCard.waitFor()
-  assert.doesNotMatch(await wakeCard.innerText(), /本地记忆|轻触唤醒|角色就绪|模型已连|星禾/)
+  assert.equal(await wakeCard.getByRole('heading', { name: '星禾', exact: true }).count(), 1)
+  assert.doesNotMatch(await wakeCard.innerText(), /本地记忆|轻触唤醒|角色就绪|模型已连/)
   assert.equal(await page.locator('header .status').evaluate(el => el.classList.contains('online')), false)
   assert.match(await page.locator('header .status').innerText(), /已休眠/)
   assert.equal(await wakeCard.locator('.wake-card-avatar').getAttribute('data-initial'), '星')
@@ -249,7 +250,7 @@ try {
     ['角色与叙事', '对话与日常', '模型与多模态', '外观与系统'],
   )
   const groupLabels = await page.locator('.space-group').evaluateAll(groups =>
-    groups.map(group => [...group.querySelectorAll('.settings-entry')].map(btn => btn.textContent?.trim() || '')),
+    groups.map(group => [...group.querySelectorAll('.settings-entry')].map(btn => btn.getAttribute('aria-label') || '')),
   )
   assert.deepEqual(groupLabels, [
     ['角色与故事', '角色形象与视觉'],
@@ -259,6 +260,14 @@ try {
   ])
   await page.setViewportSize({ width: 320, height: 720 })
   assert.equal(await page.locator('.space-home').evaluate(el => el.scrollWidth <= el.clientWidth + 1), true)
+  const directoryButtons = page.locator('.space-grid .settings-entry')
+  for (const button of await directoryButtons.all()) {
+    const descriptionId = await button.getAttribute('aria-describedby')
+    const description = button.locator('small[id]').first()
+    assert.ok(descriptionId && await description.isVisible())
+    assert.equal(await description.getAttribute('id'), descriptionId)
+    assert.ok((await description.innerText()).trim())
+  }
   await page.setViewportSize({ width: 390, height: 844 })
   await page.screenshot({ path: 'artifacts/preview974-ui/space-home-390.png', fullPage: true })
 

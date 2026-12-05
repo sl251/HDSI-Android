@@ -1804,6 +1804,16 @@ body {
   text-align: left;
 }
 
+.wake-card-name {
+  margin: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: 18px;
+  line-height: 1.3;
+  color: var(--ink);
+  text-align: center;
+}
+
 .wake-card-avatar {
   width: 56px;
   height: 56px;
