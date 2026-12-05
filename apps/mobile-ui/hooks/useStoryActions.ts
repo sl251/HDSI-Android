@@ -147,7 +147,7 @@ export function useStoryActions({ bridge, native, busy, avatar, characterName, s
     void wake()
   }
   const wakeProps: WakeStageProps = {
-    active, cardCount: cards.length, avatar, characterName, modelReady, runtime, transitioning, runtimeLabel, triggerPrimaryWake,
+    active, avatar, characterName, modelReady, runtime, transitioning, runtimeLabel, triggerPrimaryWake,
     wakeActionLabel: !active ? '选择角色' : !modelReady ? '连接故事模型' : state === 'failed' ? '重试唤醒' : '唤醒',
     chatWakeDisabled: busy || (!!active && modelReady && (!native || !settingsReady)), cancelInstall: () => act(() => bridge.cancelInstall()),
   }

@@ -58,7 +58,7 @@ try {
   await dialog.getByRole('button', { name: '关闭消息诊断', exact: true }).click()
   await notice.waitFor({ state: 'detached' })
   await page.getByRole('button', { name: '动态', exact: true }).click()
-  await page.getByRole('button', { name: /分享此刻/ }).click()
+  await page.getByRole('button', { name: /发布动态/ }).click()
   await page.evaluate(() => { fixture.failRead = true })
   await page.getByRole('button', { name: '相册', exact: true }).click()
   await page.getByRole('button', { name: '重新加载图片', exact: true }).click()

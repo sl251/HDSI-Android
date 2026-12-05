@@ -402,10 +402,6 @@ h2 {
   opacity: 0.85;
 }
 
-.chapter {
-  display: none;
-}
-
 .character-switch {
   font: inherit;
   display: inline-flex;
@@ -513,12 +509,6 @@ main[data-page="chat"] {
 .ime-visible main[data-page="chat"],
 .app.keyboard-open main[data-page="chat"] {
   padding-bottom: calc(10px + var(--safe-bottom, 0px));
-}
-
-.page-heading p {
-  font-size: 13px;
-  color: var(--muted);
-  line-height: 1.6;
 }
 
 /* Expressive Buttons & Chips */

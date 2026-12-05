@@ -28,7 +28,7 @@ export function CharacterLibrary({ guideRef, cards, selected, native, busy, swit
       <div className="character-number">{String(index + 1).padStart(2, '0')}</div>
       <div className="character-body">
         <div className="character-title"><h2>{saved.card.name}</h2>{saved.id === selected && <span className="tag">当前角色</span>}</div>
-        <p>{saved.card.description || saved.card.personality || '尚未填写角色描述'}</p>
+        {(saved.card.description || saved.card.personality) && <p>{saved.card.description || saved.card.personality}</p>}
         <span className="caption">{saved.card.format.toUpperCase()} · {saved.card.lorebook ? '含世界书' : '独立人设'} · {new Date(saved.importedAt).toLocaleDateString('zh-CN')}</span>
         <div className="card-actions">
           <button disabled={switchDisabled || saved.id === selected} onClick={() => switchCard(saved.id)}>{saved.id === selected ? '正在使用' : '使用这个角色'}</button>

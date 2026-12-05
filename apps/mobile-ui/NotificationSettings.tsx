@@ -31,9 +31,9 @@ export function NotificationSettings({ bridge, native, notify }: { bridge: Nativ
     finally { setBusy(false) }
   }
   const fieldsDisabled = !native || !ready || busy
-  return <section className="settings-group notification-settings"><details open><summary><span><b>消息与提醒</b><small>后台通知与夜间安静</small></span></summary>
+  return <section className="settings-group notification-settings"><details open><summary><b>消息与提醒</b></summary>
     <div className="notification-section-body">
-      <label className="toggle notification-toggle"><input type="checkbox" aria-label="角色消息通知" checked={value.enabled} disabled={fieldsDisabled} onChange={event => void change({ enabled: event.target.checked })} /><div><b>角色消息通知</b><p>正在阅读当前故事时不打扰，点击通知可直接回到对应故事。</p></div></label>
+      <label className="toggle notification-toggle"><input type="checkbox" aria-label="角色消息通知" checked={value.enabled} disabled={fieldsDisabled} onChange={event => void change({ enabled: event.target.checked })} /><div><b>角色消息通知</b><p>阅读当前故事时不发送通知。</p></div></label>
       <fieldset className="notification-fieldset" disabled={fieldsDisabled}>
         <SelectField
           label="后台提醒形式"

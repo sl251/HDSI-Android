@@ -76,7 +76,7 @@ export function LifeSettings({ value = {}, change, bridge, healthy, native, noti
     {!area && <h2>生活节奏与表达</h2>}
     {(!area || area === 'advanced') && <details data-config-section="budget"><summary>后台预算<span className="tag">{value.backgroundLimit ?? 120} 次 / 日</span></summary>
       <label>24 小时后台模型请求上限<NumericField value={value.backgroundLimit ?? 120} array={false} min={0} max={10000} step={1} label="24 小时后台模型请求上限" change={item => change({ ...value, backgroundLimit: item as number })} /></label>
-      <p className="caption">滚动 24 小时统计，0 为不限。失败与重试计数，重启不清零；直接聊天和手动整理不占后台额度。</p>
+      <p className="caption">滚动 24 小时，0 为不限。计入失败和重试，重启不清零；聊天和手动整理不计入。</p>
       {budget && <p role="status">已用 {budget.used} / {budget.limit || '不限'} 次{budget.exhausted ? ` · 后台额度已用完，最早 ${new Date(budget.resumesAt!).toLocaleString()} 恢复` : ''}</p>}
     </details>}
     {selectedSections.map(section => {
@@ -104,7 +104,7 @@ export function LifeSettings({ value = {}, change, bridge, healthy, native, noti
         {section.key === 'memory' && <p className="caption">原始条目与事实默认 20 条，上限 20 条。向量检索的开关、连接与模型统一在「任务分工 → 向量与重排序」设置。</p>}
         {section.key === 'memory' && openRetrieval && <button onClick={openRetrieval}>配置向量与重排序</button>}
         {section.key === 'worldSeeder' && <p className="caption">事件源为外部事件与配角；需在「任务分工」指定世界播种模型。</p>}
-        {section.key === 'longHorizon' && <p className="caption">审查周期由新增叙事证据分数决定；指导强度控制长期方向的表达程度。</p>}
+        {section.key === 'longHorizon' && <p className="caption">证据分数达到审查周期阈值后才审查。</p>}
         {section.key === 'runtime' && <p className="caption">承诺最长 12 小时。扫描用于漏唤醒后的兜底，不会唤醒被系统强制停止的应用；显式约定仍受预算与暂停约束。</p>}
         </details>}
       </details>

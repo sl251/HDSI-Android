@@ -16,7 +16,6 @@ import { SpaceSubtabs } from '../components/SpaceSubtabs'
 import type { useAppNavigation } from '../hooks/useAppNavigation'
 import type { useSettingsPersistence } from '../hooks/useSettingsPersistence'
 import { spaceDetailGroup, spaceEntries, type SpacePage } from '../navigation'
-import { settingEffects, settingEffectLabels } from '../setting-effects'
 import { libraryBytes, type StickerLibrary } from '../sticker-state'
 
 interface SpaceDetailProps {
@@ -65,12 +64,12 @@ export function SpaceDetail({
 
   const renderExperience = (mode: 'chat' | 'media' | 'visual') => <ExperiencePanel
     cardId={selected} jobs={experience.snapshot.jobs} refreshJobs={experience.refresh} diagnose={diagnose}
-    characterName={characterName} key={`${selected}:${mode}`} value={experience.settings}
+    key={`${selected}:${mode}`} value={experience.settings}
     save={async value => { await persistSettings(); await experience.save(value) }}
     bridge={scopedBridge} native={native} healthy={healthy} mode={mode}
   >
     {mode === 'chat' && <label className="toggle"><input type="checkbox" checked={settings.modelOptions.mainStreamingMode === 'experimental'} onChange={e => setSettings(previous => ({ ...previous, modelOptions: { ...previous.modelOptions, mainStreamingMode: e.target.checked ? 'experimental' : 'off', ...(e.target.checked ? { mainResponseFormat: 'json-object' as const } : {}) } }))} />流式输出 · 回复边生成边显示</label>}
-    {mode === 'chat' && <label>连续消息合并等待（秒）<input type="number" min={0} max={30} step={0.5} value={Number(settings.mobileConfig?.sections?.runtime?.userMessageDebounceSeconds ?? 1)} onChange={e => setSettings(previous => ({ ...previous, mobileConfig: { ...previous.mobileConfig, sections: { ...previous.mobileConfig?.sections, runtime: { ...previous.mobileConfig?.sections?.runtime, userMessageDebounceSeconds: Number(e.target.value) } } } }))} /><small>等你连续说完再回复；保存后重启核心生效。</small></label>}
+    {mode === 'chat' && <label>连续消息合并等待（秒）<input type="number" min={0} max={30} step={0.5} value={Number(settings.mobileConfig?.sections?.runtime?.userMessageDebounceSeconds ?? 1)} onChange={e => setSettings(previous => ({ ...previous, mobileConfig: { ...previous.mobileConfig, sections: { ...previous.mobileConfig?.sections, runtime: { ...previous.mobileConfig?.sections?.runtime, userMessageDebounceSeconds: Number(e.target.value) } } } }))} /><small>0–30 秒，保存后重启生效。</small></label>}
   </ExperiencePanel>
   const renderModels = (mode: 'connections' | 'tasks' | 'advanced') => <ModelCenter
     key={spacePage} mode={mode} onNavigate={openSpace} settings={settings} setSettings={setSettings}
@@ -94,12 +93,12 @@ export function SpaceDetail({
     media: () => renderExperience('media'),
     chat: () => <>
       {renderExperience('chat')}
-      <button className="settings-entry" onClick={openStickerManager}><span>表情包管理<small>我的表情与角色表情 · 独立素材池</small></span></button>
+      <button className="settings-entry" onClick={openStickerManager}><span>表情包管理</span></button>
     </>,
     life: () => <>
       <WeatherStatus bridge={scopedBridge} healthy={healthy} />
       <PowerSettings bridge={bridge} notify={setNotice} />
-      <label className="toggle"><input type="checkbox" checked={settings.autoAdvance} onChange={event => setSettings({ ...settings, autoAdvance: event.target.checked })} /><div><b>持续生活与主动联系</b><p>默认关闭。开启后核心可在后台调用模型，产生 API 费用。保存后重启生效。</p></div></label>
+      <label className="toggle"><input type="checkbox" checked={settings.autoAdvance} onChange={event => setSettings({ ...settings, autoAdvance: event.target.checked })} /><div><b>持续生活与主动联系</b><p>后台调用可能产生 API 费用，保存后重启生效。</p></div></label>
       {renderLife('daily')}
     </>,
     appearance: () => <AppearanceSettings appearance={appearance} native={native} busy={busy} act={act} />,
@@ -109,25 +108,25 @@ export function SpaceDetail({
     tasks: () => renderModels('tasks'),
     advanced: () => <>{renderModels('advanced')}{renderLife('advanced')}</>,
     world: () => worldTab === 'library' ? library : <>
-      <button className="settings-entry" disabled={!native || !healthy || busy} onClick={openSettingEditor}><span>修改故事设定<small>主角、世界、关系、视角与时区</small></span></button>
+      <button className="settings-entry" disabled={!native || !healthy || busy} onClick={openSettingEditor}><span>修改故事设定</span></button>
       <section className="settings-group world-identity-card"><details>
-        <summary><span><b>故事与身份</b><small>你的称呼与人设 · {settingEffectLabels[settingEffects.identity.timing]}</small></span></summary>
+        <summary><span><b>故事与身份</b></span></summary>
         <label>你的称呼<input value={settings.userName} onChange={event => setSettings({ ...settings, userName: event.target.value })} maxLength={128} /></label>
         <label>你的故事人设<textarea rows={3} value={settings.userProfile} onChange={event => setSettings({ ...settings, userProfile: event.target.value })} maxLength={12000} placeholder="你在这个世界中的身份、与角色的关系…" /></label>
         <p className="caption">离开输入框时自动保存；仅用于新故事，已有故事会保留原设定。</p>
       </details></section>
-      <button className="settings-entry" onClick={() => { setDetail('memory'); setPage('story') }}><span>记忆与故事<small>维护事实与故事中的经历</small></span></button>
+      <button className="settings-entry" onClick={() => { setDetail('memory'); setPage('story') }}><span>记忆与故事</span></button>
       {renderManagement('story')}
     </>,
     system: () => systemTab === 'diagnostics' ? <>
-      <button className="settings-entry" onClick={() => diagnose('')}><span>消息诊断<small>聊天、生图、发图与检索的排查建议</small></span></button>
-      <button className="settings-entry" onClick={openQuickStart}><span>首次对话准备<small>检查角色、聊天连接与唤醒状态</small></span></button>
-      <button className="settings-entry" onClick={startOnboarding}><span>重看新手引导<small>认识角色、模型连接与基本功能</small></span></button>
+      <button className="settings-entry" onClick={() => diagnose('')}><span>消息诊断</span></button>
+      <button className="settings-entry" onClick={openQuickStart}><span>首次对话准备</span></button>
+      <button className="settings-entry" onClick={startOnboarding}><span>重看新手引导</span></button>
     </> : <>
       {renderManagement('backup')}
       <section className="settings-group"><details>
-        <summary><span><b>核心维护与诊断</b><small>运行组件、设备信息与日志</small></span></summary>
-        <p className="caption">遇到运行问题时，可重新准备核心组件。角色与故事会保留。</p>
+        <summary><span><b>核心维护与诊断</b></span></summary>
+        <p className="caption">重新准备组件不会删除角色或故事。</p>
         <button className="secondary" disabled={!native || busy || transitioning || healthy} onClick={() => act(async () => { await bridge.install(); setRuntime(await bridge.status()) })}>重新准备核心组件</button>
         <h3>设备与诊断</h3><dl>
           <div><dt>设备</dt><dd>{runtime?.device.model || '待原生读取'}</dd></div>
@@ -144,7 +143,7 @@ export function SpaceDetail({
         </div>
         {diagnostic && <pre aria-label="安装诊断">{JSON.stringify(diagnostic, null, 2)}</pre>}
         <details><summary>查看运行日志</summary><pre role="log" aria-label="运行日志">{runtime?.logs.join('\n') || '暂无日志'}</pre></details>
-        <p className="caption">请反馈错误阶段、页大小与日志；分享前检查是否包含个人聊天内容。16 KB 页、后台存活与 QQ 能力均需真机验证。</p>
+        <p className="caption">分享日志前，检查是否含有个人聊天内容。</p>
       </details></section>
     </>,
   }

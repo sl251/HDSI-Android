@@ -23,7 +23,7 @@ export function RetrievalSettings({ settings, setSettings, bridge, native, healt
     finally { setTesting('') }
   }
   return <section className="retrieval-settings model-center" aria-label="向量与重排序"><h2>向量与重排序</h2>
-    <p className="caption">向量参与本地混合召回；重排序独立精排长期事实，是 Android 扩展。默认关闭；失败回退本地排序。测试使用手机内同一请求栈，可能产生少量模型费用；测试草稿不会保存或启动故事。</p>
+    <details className="advanced"><summary>检索说明</summary><p className="caption">向量用于召回记忆，重排序用于精排长期事实；失败时回退本地排序。</p></details><p className="caption">测试可能计费，不保存草稿或启动故事。</p>
     {(['embedding', 'rerank'] as const).map(task => {
       const definition = schema.sections.find(section => section.key === task)!, values = { ...Object.fromEntries(definition.fields.map(field => [field.key, field.default])), ...mobileConfig.sections?.[task] }
       const providerId = task === 'embedding' ? embeddingProviderId(settings) : String(values.providerId || '')

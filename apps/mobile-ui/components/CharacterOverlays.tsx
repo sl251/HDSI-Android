@@ -30,15 +30,14 @@ export function CharacterOverlays({ actions, bridge, native, busy, setBusy, card
     </section></div>}
     {importChoices.length > 0 && <div className="modal-backdrop"><section className="modal" role="dialog" aria-modal="true" aria-label="选择 HDS 人设">
       <div className="section-title"><h2>文件包含多个人设</h2><button aria-label="取消导入" onClick={() => actions.setImportChoices([])}>×</button></div>
-      <p className="caption">选择要导入的 HDS 实例。</p>
       {importChoices.map((choice, index) => <button key={index} className="secondary wide" onClick={() => { actions.setPreview(choice); actions.setImportChoices([]) }}>{index + 1}. {choice.card.name}</button>)}
     </section></div>}
     {preview && <div className="modal-backdrop"><section className="modal" role="dialog" aria-modal="true" aria-label="角色卡预览">
-      <div className="section-title"><span className="eyebrow">CHARACTER / {preview.card.format.toUpperCase()}</span><button aria-label="关闭" disabled={busy} onClick={() => actions.setPreview(null)}>×</button></div>
-      <h1>{preview.card.name}</h1><p className="preview-text">{preview.card.description}</p>
+      <div className="section-title"><span className="eyebrow">{preview.card.format.toUpperCase()}</span><button aria-label="关闭" disabled={busy} onClick={() => actions.setPreview(null)}>×</button></div>
+      <h1>{preview.card.name}</h1>{preview.card.description && <p className="preview-text">{preview.card.description}</p>}
       {preview.card.personality && <><h3>性格</h3><p className="preview-text">{preview.card.personality}</p></>}
       {preview.card.firstMessage && <><h3>开场白</h3><p className="preview-text">{preview.card.firstMessage}</p></>}
-      <h3>兼容说明</h3><ul>{preview.card.warnings.map(warning => <li key={warning}>{warning}</li>)}</ul>
+      {preview.card.warnings.length > 0 && <><h3>兼容说明</h3><ul>{preview.card.warnings.map(warning => <li key={warning}>{warning}</li>)}</ul></>}
       {preview.base64 && <button className="primary wide" disabled={busy} onClick={() => void actions.savePreview(true)}>保存并使用这个角色<Icon name="arrow" /></button>}
       {preview.base64 && <button className="secondary wide" disabled={busy} onClick={() => void actions.savePreview(false)}>只保存到角色库</button>}
     </section></div>}
@@ -49,7 +48,7 @@ export function CharacterOverlays({ actions, bridge, native, busy, setBusy, card
     />}
     {actions.importCodeOpen && <CharacterImportModal busy={busy} working={setBusy} save={input => actions.saveImportedCard(input)} close={() => actions.setImportCodeOpen(false)} />}
     {actions.createOpen && <div className="modal-backdrop"><section className="modal" role="dialog" aria-modal="true" aria-label="创建角色">
-      <div className="section-title"><h2>写下一个人</h2><button aria-label="关闭" onClick={() => actions.setCreateOpen(false)}>×</button></div>
+      <div className="section-title"><h2>创建角色</h2><button aria-label="关闭" onClick={() => actions.setCreateOpen(false)}>×</button></div>
       <label>角色名称<input value={newName} onChange={event => actions.setNewName(event.target.value)} maxLength={128} /></label>
       <label>角色描述<textarea rows={6} value={newProfile} onChange={event => actions.setNewProfile(event.target.value)} maxLength={262144} placeholder="身份、性格、说话方式与生活背景…" /></label>
       <button className="primary wide" disabled={!newName.trim() || !newProfile.trim()} onClick={actions.previewNewCard}>预览角色<Icon name="arrow" /></button>

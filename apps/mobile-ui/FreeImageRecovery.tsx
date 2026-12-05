@@ -25,7 +25,7 @@ export function FreeImageRecovery({ job, bridge, disabled, refresh }: { job: Med
       }
     } catch (e) { setError(String(e)) } finally { setBusy(false) }
   }
-  return <div className="free-image-recovery"><p className="caption">免费站点可能要求网页验证。打开页面后完成验证、生成并点击下载，图片会自动接回这个任务；也可选择已下载的图片。</p><div className="actions">
+  return <div className="free-image-recovery"><p className="caption">若网站要求验证，完成后生成并下载。也可导入已下载的图片。</p><div className="actions">
     <button disabled={disabled || busy} onClick={() => void recover(false)}>{busy ? '等待免费图片…' : pending ? '继续保存图片' : '打开免费生图'}</button>
     {!pending && <button disabled={disabled || busy} onClick={() => void recover(true)}>使用已下载图片</button>}
   </div>{error && <p role="alert">{error}</p>}</div>

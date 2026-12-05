@@ -154,7 +154,7 @@ try {
     const rect = element.getBoundingClientRect()
     return rect.width > 0 && rect.height > 0 && rect.left >= 0 && rect.right <= innerWidth && rect.bottom <= innerHeight
   })
-  const guideTitles = ['欢迎来到 HDS', '先认识故事的主角', '连接会回话的模型', '唤醒角色，开始对话', '在见闻与动态里记录生活', '消息排查与个性化设置']
+  const guideTitles = ['欢迎来到 HDS', '选择角色', '连接模型', '唤醒角色，开始对话', '见闻与动态', '消息排查与个性化设置']
   const guidePages = ['chat', 'cards', 'settings', 'chat', 'story', 'settings']
   for (let index = 1; index <= 6; index++) {
     await guideStep(index)
@@ -307,11 +307,11 @@ try {
   assert.equal(await page.getByRole('textbox', { name: '消息内容' }).getAttribute('placeholder'), '发消息…')
   assert.equal(await page.locator('#image-entry-hint').count(), 0)
   assert.equal(await page.locator('.chat-wake-stage button').count(), 1)
-  // 未唤醒状态点击动态页面“分享此刻”应弹出液态玻璃唤醒提示弹窗
+  // 未唤醒状态点击动态页面“发布动态”应弹出液态玻璃唤醒提示弹窗
   await page.getByRole('button', { name: '动态', exact: true }).click()
   assert.equal(await page.getByText('唤醒故事后可发布与互动。').count(), 0)
   assert.equal(await page.getByText('第一条动态，从你的今天开始。').count(), 0)
-  await page.getByRole('button', { name: /分享此刻/ }).click()
+  await page.getByRole('button', { name: /发布动态/ }).click()
   await page.getByRole('dialog', { name: '唤醒角色提示', exact: true }).waitFor()
   await page.getByRole('button', { name: '稍后', exact: true }).click()
   await page.getByRole('dialog', { name: '唤醒角色提示', exact: true }).waitFor({ state: 'detached' })
@@ -676,7 +676,7 @@ try {
   await page.evaluate(() => { window.__storyFixture.status.state = 'healthy'; window.__storyFixture.messages = [] })
   await page.getByRole('button', { name: '故事', exact: true }).click()
   await page.getByRole('button', { name: '切换角色或故事', exact: true }).click()
-  await page.getByRole('button', { name: '林间 继续故事 →', exact: true }).click()
+  await page.getByRole('button', { name: '林间', exact: true }).click()
   await page.waitForFunction(() => window.__storyFixture.prefs.activeCard === 'second')
   assert.equal(await page.getByRole('textbox', { name: '消息内容' }).inputValue(), '')
   for (const width of [320,390,740]) {
@@ -855,13 +855,13 @@ try {
   assert.ok(await page.evaluate(() => window.__storyFixture.uploaded.at(-1).startsWith('data:image/jpeg;base64,')))
   await m3Composer.fill('第一位的草稿')
   await page.getByRole('button', { name: '切换角色或故事', exact: true }).click()
-  await page.getByRole('button', { name: '林间 继续故事 →', exact: true }).click()
+  await page.getByRole('button', { name: '林间', exact: true }).click()
   await page.waitForFunction(() => window.__storyFixture.prefs.activeCard === 'second')
   assert.equal(await m3Composer.inputValue(), '')
   assert.equal(await page.getByAltText('待发送图片').count(), 0)
   await m3Composer.fill('第二位的草稿')
   await page.getByRole('button', { name: '切换角色或故事', exact: true }).click()
-  await page.getByRole('button', { name: '赵旻 继续故事 →', exact: true }).click()
+  await page.getByRole('button', { name: '赵旻', exact: true }).click()
   await page.waitForFunction(() => window.__storyFixture.prefs.activeCard === 'first')
   assert.equal(await m3Composer.inputValue(), '第一位的草稿')
   await page.getByAltText('待发送图片').waitFor()

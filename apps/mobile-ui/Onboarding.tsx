@@ -2,12 +2,12 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 
 export const onboardingStorageKey = 'hds.onboarding.v1'
 const steps = [
-  { target: 'welcome', title: '欢迎来到 HDS', body: 'HDS 是一个陪伴式角色叙事 App。选一个角色，聊聊日常，让你们的经历慢慢成为故事。接下来一起认认基本功能。' },
-  { target: 'library', title: '先认识故事的主角', body: '在角色库里，可以导入角色卡，也可以点“手动创建”写下一个人。以后从顶栏切换角色，或到“空间 → 角色与故事”就能管理角色。' },
-  { target: 'models', title: '连接会回话的模型', body: '在“空间 → 模型与任务分工”添加模型连接，填写服务地址、模型名称与密钥并测试；再切换到“任务分工”为故事选择主叙事模型，角色即可开口对话。' },
-  { target: 'chat', title: '唤醒角色，开始对话', body: '回到“故事”主页，点“唤醒”让本机故事核心运行；也可随时点击右上角状态胶囊切换休眠。角色与模型就绪后，写一句“你好”就能聊起来。' },
-  { target: 'story', title: '在见闻与动态里记录生活', body: '“见闻”会记下故事时间线、长期记忆与此刻心绪；底部“动态”可以分享近况、点赞与评论，和角色互动。' },
-  { target: 'help', title: '消息排查与个性化设置', body: '没收到回复时，打开“空间 → 备份、诊断与帮助”中的消息诊断查看每一步链路；还能在同一页里导出存档、重看引导或调整界面个性化。' },
+  { target: 'welcome', title: '欢迎来到 HDS', body: '先选角色、连接模型，再开始对话。' },
+  { target: 'library', title: '选择角色', body: '可导入角色卡或手动创建。点顶栏切换角色。' },
+  { target: 'models', title: '连接模型', body: '填写服务地址、模型和密钥，再在「任务分工」选择主叙事模型。测试可能产生费用。' },
+  { target: 'chat', title: '唤醒角色，开始对话', body: '首次唤醒会准备运行环境。点右上角状态可暂停。' },
+  { target: 'story', title: '见闻与动态', body: '在「见闻」查看记录，在「动态」发布图文。' },
+  { target: 'help', title: '消息排查与个性化设置', body: '没收到回复时，到「空间 → 备份、诊断与帮助」查看消息诊断。' },
 ] as const
 export type OnboardingTarget = typeof steps[number]['target']
 type Box = { left: number; top: number; width: number; height: number }

@@ -2,7 +2,6 @@ import type { RuntimeStatus, SavedCard } from '../../../packages/contracts'
 
 export interface WakeStageProps {
   active?: SavedCard
-  cardCount: number
   avatar: string
   characterName: string
   modelReady: boolean
@@ -16,12 +15,9 @@ export interface WakeStageProps {
 }
 
 export function WakeStage({
-  active, cardCount, avatar, characterName, modelReady, runtime, transitioning, runtimeLabel,
+  avatar, characterName, runtime, transitioning, runtimeLabel,
   wakeActionLabel, chatWakeDisabled, triggerPrimaryWake, cancelInstall,
 }: WakeStageProps) {
-  // 抽取简短人设或开场白微摘录，避免唤醒前舞台显得空旷
-  const wakeQuoteSource = (active?.card.firstMessage || active?.card.description || active?.card.personality || '').replace(/\s+/g, ' ').trim()
-  const wakeQuoteText = wakeQuoteSource ? `${wakeQuoteSource.slice(0, 68)}${wakeQuoteSource.length > 68 ? '…' : ''}` : ''
   return (
     <div className="chat-wake-stage" role="status">
       {transitioning ? (
@@ -41,26 +37,9 @@ export function WakeStage({
         </div>
       ) : (
         <div className="wake-glass-card">
-          <div className="wake-card-meta">
-            <span className="wake-card-pill"><i aria-hidden="true" />{runtimeLabel}</span>
-            <span className="wake-card-tag">{active ? `共 ${cardCount} 位角色 · 本地记忆` : '故事准备'}</span>
-          </div>
-          <div className="wake-card-identity">
-            <span className="wake-card-avatar" aria-hidden="true" data-initial={avatar ? undefined : (characterName || '此').slice(0, 1)}>
-              {avatar && <img src={avatar} alt="" />}
-            </span>
-            <div className="wake-card-copy">
-              <h2>{characterName || '等候一位主角'}</h2>
-              <p className={`wake-card-quote${wakeQuoteText ? '' : ' is-placeholder'}`}>
-                {wakeQuoteText ? `“${wakeQuoteText}”` : !active ? '挑一位角色，或写下属于你们的设定。' : '核心在本地静候，轻触唤醒即可延续你们的故事。'}
-              </p>
-            </div>
-          </div>
-          <div className="wake-card-readiness" aria-hidden="true">
-            <span className={`wake-chip${active ? ' is-ready' : ''}`}>{active ? '角色就绪' : '待选主角'}</span>
-            <span className={`wake-chip${modelReady ? ' is-ready' : ''}`}>{modelReady ? '模型已连' : '待连模型'}</span>
-            <span className="wake-chip is-ready">本地隐私</span>
-          </div>
+          <span className="wake-card-avatar" aria-hidden="true" data-initial={avatar ? undefined : (characterName || '此').slice(0, 1)}>
+            {avatar && <img src={avatar} alt="" />}
+          </span>
           <div className="wake-hero">
             <span className="wake-aura-glow" aria-hidden="true" />
             <button
@@ -80,7 +59,6 @@ export function WakeStage({
               </span>
               <span className="wake-cta-copy" aria-hidden="true">
                 <strong className="wake-cta-title">{wakeActionLabel}</strong>
-                <small className="wake-cta-sub">{!active ? '先选择一位主角' : !modelReady ? '前往连接对话模型' : runtime?.state === 'failed' ? '连接未完成 · 点击重试' : '轻触唤醒故事核心'}</small>
               </span>
               <span className="wake-cta-wave" aria-hidden="true">
                 <i /><i /><i />

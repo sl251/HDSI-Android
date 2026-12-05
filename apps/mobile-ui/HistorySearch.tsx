@@ -44,13 +44,12 @@ export function HistorySearch({ bridge, close, background }: { bridge: NativeBri
   }
   return <div className="modal-backdrop"><section ref={dialog} className="modal history-search" role="dialog" aria-modal="true" aria-label="查找聊天记录">
     <div className="section-title"><h2>往日的对话</h2><button className="text-button" onClick={close}>关闭</button></div>
-    <p className="caption">搜索当前角色的全部聊天，或定位到某一天及之前。</p>
     <form onSubmit={event => { event.preventDefault(); void search() }}>
       <label>关键词<input ref={input} disabled={busy} type="search" maxLength={128} value={query} onChange={event => setQuery(event.target.value)} placeholder="一句话、一个名字、一段回忆…" /></label>
       <label>日期<input disabled={busy} type="date" value={date} onChange={event => setDate(event.target.value)} /></label>
       <button className="primary" disabled={busy}>查找记录</button>
     </form>
-    <p role="status" className="caption">{error || (busy ? '正在读取…' : searched ? `已找到 ${rows.length} 条${more ? '，可继续加载' : ''}` : '')}</p>
+    {(error || busy || searched) && <p role="status" className="caption">{error || (busy ? '正在读取…' : `已找到 ${rows.length} 条`)}</p>}
     <div className="history-results">{[...rows].reverse().map(row => <article key={row.id}><small>{row.direction === 'user' ? '我' : '角色'} · {new Date(row.occurredAt).toLocaleString()}</small><p>{row.content || (row.audio ? '[语音]' : '[图片]')}</p>{row.images?.map(id => <StoredImage key={id} id={id} bridge={bridge} />)}</article>)}</div>
     {more && <button className="secondary wide" disabled={busy} onClick={() => void search(true)}>继续查找更早记录</button>}
   </section></div>

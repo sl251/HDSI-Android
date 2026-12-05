@@ -18,7 +18,7 @@ export function ImageServiceTest({ bridge, save, jobs, refresh, healthy, enabled
       operation.done(); await refresh()
     } catch (e) { setError(String(e)) } finally { setBusy(false) }
   }
-  return <div className="image-service-test"><h3>先试一张</h3><p className="caption">保存当前设置并生成一张测试图，验证请求、生成和图片读取。会调用所选生图服务，可能计费；测试图只显示在这里。</p>
+  return <div className="image-service-test"><h3>先试一张</h3><p className="caption">测试会保存设置并调用生图服务，可能计费。测试图不会发送。</p>
     <button disabled={!healthy || !enabled || busy || pending || latest?.status === 'unknown'} onClick={() => void test()}>{busy ? '正在提交测试…' : '保存并测试生图'}</button>
     {!healthy && <p className="caption">唤醒当前故事后即可测试。</p>}
     {latest && <div className="image-test-result"><p role="status">{mediaJobSummary(latest)}</p>{latest.imageId && <StoredImage id={latest.imageId} bridge={bridge} />}{latest.error && <p className="caption">{latest.error}</p>}<button onClick={() => diagnose(latest.id)}>查看测试诊断</button><FreeImageRecovery job={latest} bridge={bridge} disabled={!healthy || busy} refresh={refresh} /></div>}

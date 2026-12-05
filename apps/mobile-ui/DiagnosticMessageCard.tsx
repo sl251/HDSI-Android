@@ -48,7 +48,7 @@ export function DiagnosticMessageCard({ message, focused = false, jobs = [], ret
     </li>)}</ol>
     <button type="button" className="diagnostic-expand" aria-expanded={expanded} aria-controls={detailsId} onClick={() => setExpanded(value => !value)}>{expanded ? '收起明细' : '展开明细'}（{message.events.length} 个事件）</button>
     {expanded && <div id={detailsId}>
-      <p className="caption">全部事件按时间从早到晚排列。消息编号：{message.id}</p>
+      <p className="caption">消息编号：{message.id}</p>
       <ol className="diagnostic-events">{message.events.slice(0, count).map(event => <EventDetail key={event.id} event={event} />)}</ol>
       {count < message.events.length && <button onClick={() => setCount(value => value + 100)}>显示更多明细（还有 {message.events.length - count} 个事件）</button>}
     </div>}

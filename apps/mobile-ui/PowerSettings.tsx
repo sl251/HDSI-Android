@@ -10,7 +10,7 @@ export function PowerSettings({ bridge, notify }: { bridge: NativeBridge; notify
     try { setMode((await bridge.savePowerSettings!({ mode: next })).mode); notify('后台运行方式已保存，即时生效。') }
     catch (error) { notify(error instanceof Error ? error.message : '保存失败') } finally { setBusy(false) }
   }}><option value="continuous">持续在线</option><option value="balanced">节省电量</option></select></label>
-    <p className="caption">持续在线会保持 CPU 唤醒，适合主动联系与 QQ 长时间接入，耗电较高。</p>
-    <p className="caption">节省电量会在退到后台或最后一次主动操作后最多保活 10 分钟，再允许设备休眠。锁屏后的回复、主动联系与 QQ 消息可能延迟；回到前台后继续运行。</p>
+    <p className="caption">持续在线会保持 CPU 唤醒，耗电较高。</p>
+    <p className="caption">节省电量最多保活 10 分钟，随后锁屏回复、主动联系和 QQ 消息可能延迟；回到前台恢复。</p>
   </section>
 }

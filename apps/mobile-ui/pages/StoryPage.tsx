@@ -33,7 +33,7 @@ interface StoryPageProps extends Pick<ComponentProps<typeof MemoryTools>, 'bridg
 }
 
 export function StoryPage({ guideRef, detail, setDetail, story, selected, wake, wakeStatusNote, editSetting, toLatest, bridge, busy, act, refresh }: StoryPageProps) {
-  const { runtime, transitioning, active, runtimeLabel, wakeActionLabel, chatWakeDisabled, triggerPrimaryWake, cancelInstall } = wake
+  const { runtime, transitioning, runtimeLabel, wakeActionLabel, chatWakeDisabled, triggerPrimaryWake, cancelInstall } = wake
   const paused = story?.story?.status === 'paused'
   return <>
     <div className="tabs" ref={guideRef}>
@@ -42,7 +42,7 @@ export function StoryPage({ guideRef, detail, setDetail, story, selected, wake, 
       <button className={detail === 'mind' ? 'active' : ''} onClick={() => setDetail('mind')}>此刻心绪</button>
     </div>
     {runtime?.state !== 'healthy' ? <div className={`wake-panel ${transitioning ? 'waking' : ''}`} role="status">
-      <div><b>{active?.card.name || '故事'} · {runtimeLabel}</b>{wakeStatusNote && <p>{wakeStatusNote}</p>}</div>
+      <div><b>{runtimeLabel}</b>{wakeStatusNote && <p>{wakeStatusNote}</p>}</div>
       {transitioning ? <progress aria-label={runtimeLabel} /> : <button className="primary wake-button" disabled={chatWakeDisabled} onClick={triggerPrimaryWake}>{wakeActionLabel}<Icon name="arrow" /></button>}
       {runtime?.state === 'installing' && <button className="text-button" onClick={cancelInstall}>取消准备</button>}
       {runtime?.error && <p className="error">{runtime.error}</p>}
@@ -57,14 +57,14 @@ export function StoryPage({ guideRef, detail, setDetail, story, selected, wake, 
         {story?.entries.filter(entry => entry.kind === 'script' || entry.kind === 'setup').map(entry => <article key={entry.id} data-read-anchor={`entry-${entry.id}`}>
           <time>{new Date(entry.occurredAt).toLocaleString('zh-CN')}</time><p>{entry.content}</p>
         </article>)}
-        {!story?.entries.some(entry => entry.kind === 'script') && <p className="quiet-empty">还没有生成生活剧本。对话后可在这里查看。</p>}
+        {!story?.entries.some(entry => entry.kind === 'script') && <p className="quiet-empty">暂无生活剧本</p>}
       </div> : detail === 'mind' ? <div className="mind-card">
-        <span className="eyebrow">INNER WEATHER</span><h2>{active?.card.name || '角色'}的心绪</h2>
-        <p>{story?.story?.state?.alterSystem?.emotionalOffset?.description || '心绪还没有留下记录。随着故事继续，这里会记下细微的变化。'}</p>
+        <h2>心绪</h2>
+        <p>{story?.story?.state?.alterSystem?.emotionalOffset?.description || '暂无心绪记录'}</p>
       </div> : <div className="timeline">
         <MemoryTools key={selected} cardId={selected} bridge={bridge} facts={story?.facts || []} intents={story?.intents || []} schedulingStatus={story?.schedulingStatus || []} paused={paused} overlay={story?.overlay?.state || {}} busy={busy} act={act} refresh={refresh} />
         {story?.memories.map(memory => <article key={`memory-${memory.id}`} data-read-anchor={`memory-${memory.id}`}><span className="eyebrow">压缩记忆 #{memory.id}</span><p>{memory.summary || memory.content}</p></article>)}
-        {!story?.facts.length && !story?.memories.length && <p className="quiet-empty">经历积累后，记忆会在这里出现。</p>}
+        {!story?.facts.length && !story?.memories.length && <p className="quiet-empty">暂无记忆</p>}
       </div>}
     </>}
   </>

@@ -164,14 +164,10 @@ try {
   // =========================================================================
   const wakeCard = page.locator('.chat-wake-stage .wake-glass-card')
   await wakeCard.waitFor()
+  assert.doesNotMatch(await wakeCard.innerText(), /本地记忆|轻触唤醒|角色就绪|模型已连|星禾/)
   assert.equal(await page.locator('header .status').evaluate(el => el.classList.contains('online')), false)
   assert.match(await page.locator('header .status').innerText(), /已休眠/)
-  assert.match(await wakeCard.locator('.wake-card-pill').innerText(), /已休眠/)
-  assert.equal(await wakeCard.locator('.wake-card-tag').innerText(), '共 2 位角色 · 本地记忆')
   assert.equal(await wakeCard.locator('.wake-card-avatar').getAttribute('data-initial'), '星')
-  assert.equal(await wakeCard.locator('.wake-card-copy h2').innerText(), '星禾')
-  assert.match(await wakeCard.locator('.wake-card-quote').innerText(), /今天的风吹过来有海盐的味道/)
-  assert.deepEqual(await wakeCard.locator('.wake-card-readiness .wake-chip.is-ready').allInnerTexts(), ['角色就绪', '模型已连', '本地隐私'])
   await page.screenshot({ path: 'artifacts/preview974-ui/wake-card-dormant-390.png', fullPage: true })
 
   // 通过名片舱主唤醒按钮唤醒 -> 在线
@@ -189,7 +185,7 @@ try {
 
   // 动态页休眠唤醒提示弹窗
   await page.getByRole('button', { name: '动态', exact: true }).click()
-  await page.getByRole('button', { name: /分享此刻/ }).click()
+  await page.getByRole('button', { name: /发布动态/ }).click()
   const wakePrompt = page.getByRole('dialog', { name: '唤醒角色提示', exact: true })
   await wakePrompt.waitFor()
   await wakePrompt.getByRole('button', { name: '立即唤醒', exact: true }).click()
@@ -255,11 +251,15 @@ try {
   const groupLabels = await page.locator('.space-group').evaluateAll(groups =>
     groups.map(group => [...group.querySelectorAll('.settings-entry')].map(btn => btn.textContent?.trim() || '')),
   )
-  assert.equal(groupLabels.length, 4)
-  assert.ok(groupLabels[0][0].startsWith('角色与故事') && groupLabels[0][1].startsWith('角色形象与视觉'))
-  assert.ok(groupLabels[1][0].startsWith('聊天与输入') && groupLabels[1][1].startsWith('角色语音与音色') && groupLabels[1][2].startsWith('持续生活') && groupLabels[1][3].startsWith('外部连接与信箱'))
-  assert.ok(groupLabels[2][0].startsWith('模型与任务分工') && groupLabels[2][1].startsWith('语音识别与生图'))
-  assert.ok(groupLabels[3][0].startsWith('界面个性化与通知') && groupLabels[3][1].startsWith('备份、诊断与帮助'))
+  assert.deepEqual(groupLabels, [
+    ['角色与故事', '角色形象与视觉'],
+    ['聊天与输入', '角色语音与音色', '持续生活', '外部连接与信箱'],
+    ['模型与任务分工', '语音识别与生图'],
+    ['界面个性化与通知', '备份、诊断与帮助'],
+  ])
+  await page.setViewportSize({ width: 320, height: 720 })
+  assert.equal(await page.locator('.space-home').evaluate(el => el.scrollWidth <= el.clientWidth + 1), true)
+  await page.setViewportSize({ width: 390, height: 844 })
   await page.screenshot({ path: 'artifacts/preview974-ui/space-home-390.png', fullPage: true })
 
   // 校验全部 5 组分段胶囊
@@ -315,14 +315,14 @@ try {
   await dropdown.waitFor({ state: 'detached' })
   // 切换至另一角色并验证草稿隔离
   await switcherBtn.click()
-  await dropdown.getByRole('button', { name: '林间 继续故事 →', exact: true }).click()
+  await dropdown.getByRole('button', { name: '林间', exact: true }).click()
   await dropdown.waitFor({ state: 'detached' })
   await page.waitForFunction(() => fixture.selected === 'second')
   assert.match(await switcherBtn.innerText(), /林间/)
   assert.equal(await composer.inputValue(), '')
   // 切回星禾验证草稿保留
   await switcherBtn.click()
-  await dropdown.getByRole('button', { name: '星禾 继续故事 →', exact: true }).click()
+  await dropdown.getByRole('button', { name: '星禾', exact: true }).click()
   await page.waitForFunction(() => fixture.selected === 'first')
   assert.equal(await composer.inputValue(), '星禾专属草稿')
   await composer.fill('')
@@ -414,7 +414,7 @@ try {
 
   // 首次对话准备：切到尚未完成首次问答的第二角色，验证入口能重新打开准备面板
   await page.getByRole('button', { name: '切换角色或故事', exact: true }).click()
-  await page.locator('#header-character-dropdown').getByRole('button', { name: '林间 继续故事 →', exact: true }).click()
+  await page.locator('#header-character-dropdown').getByRole('button', { name: '林间', exact: true }).click()
   await page.waitForFunction(() => fixture.selected === 'second')
   await page.getByRole('button', { name: '空间', exact: true }).click()
   await page.getByRole('button', { name: /^备份、诊断与帮助/ }).click()

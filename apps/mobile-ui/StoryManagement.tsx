@@ -106,11 +106,11 @@ export function StoryManagement({ scope, bridge, cardId, name, native, busy, act
         <summary>
           <span>
             <b>{scope === 'story' ? '故事管理' : scope === 'backup' ? '备份与恢复' : '存档与故事管理'}</b>
-            <small>{name || '请先选择角色'} · {scope === 'story' ? '重开当前角色故事（保留本机备份）' : scope === 'backup' ? '导出与恢复本机存档' : '备份、恢复与重新开始'}</small>
+
           </span>
         </summary>
         <fieldset disabled={!native || busy || !cardId}>
-          <p className="caption">仅作用于当前角色的故事（含该角色通过 QQ 产生的剧情）；角色卡、模型配置、其他角色、QQ 登录与公共信箱均保留。</p>
+          <p className="caption">仅重开当前故事（含该角色的 QQ 剧情），保留角色卡、模型、其他角色和 QQ 登录及信箱。</p>
           <div className="archive-actions">
             {scope !== 'story' && <>
               <button className="secondary" onClick={() => setConfirm('export')}>导出完整存档</button>

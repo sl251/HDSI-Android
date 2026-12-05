@@ -101,19 +101,19 @@ type Props = { appearance: ReturnType<typeof useAppearance>; native: boolean; bu
 export function AppearanceSettings({ appearance, native, busy, act }: Props) {
   const { value, save, pick } = appearance
   const update = (patch: Partial<Appearance>) => save({ ...value, ...patch })
-  return <section className="settings-group"><details open><summary><span><b>界面与阅读</b><small>字体、背景、透明度与主题</small></span></summary>
+  return <section className="settings-group"><details open><summary><b>界面与阅读</b></summary>
     <fieldset disabled={busy || !appearance.ready}>
       <details><summary>字体与字号</summary><label>界面字体<select aria-label="界面字体" value={value.font} onChange={event => update({ font: event.target.value as Appearance['font'] })}><option value="default">默认字体</option><option value="sans">系统无衬线</option><option value="serif">衬线阅读</option>{value.fontData && <option value="custom">{value.fontName || '自定义字体'}</option>}</select></label>
         <button className="secondary" disabled={!native} onClick={() => act(() => pick('font'))}>导入 TTF / OTF 字体</button>
         <label>阅读字号 · {value.fontSize}px<input type="range" min="12" max="24" value={value.fontSize} onChange={event => update({ fontSize: Number(event.target.value) })} /></label>
-        <p className="appearance-sample">幕间的生活，藏在每一次相逢里。Aa 0123</p>
+        <p className="appearance-sample">字体预览 Aa 0123</p>
       </details>
       <details><summary>背景与透明度</summary><div className="actions"><button className="secondary" disabled={!native} onClick={() => act(() => pick('background'))}>选择背景图片</button>{value.backgroundData && <button className="text-button" onClick={() => save({ ...value, backgroundData: undefined, backgroundPath: undefined, backgroundRevision: undefined }, { removeBackground: true })}>移除背景</button>}</div>
         {value.backgroundData && <img className="background-preview" src={value.backgroundData} alt="已保存的背景图片" />}
         <label>背景图片不透明度 · {value.backgroundOpacity}%<input type="range" min="0" max="100" value={value.backgroundOpacity} onChange={event => update({ backgroundOpacity: Number(event.target.value) })} /></label>
         <label>面板不透明度 · {value.panelOpacity}%<input type="range" min="0" max="100" value={value.panelOpacity} onChange={event => update({ panelOpacity: Number(event.target.value) })} /></label>
         <label>背景模糊 · {value.backgroundBlur}px<input type="range" min="0" max="20" value={value.backgroundBlur} onChange={event => update({ backgroundBlur: Number(event.target.value) })} /></label>
-        <p className="caption">数值越低越透明。图片保存在手机本地；面板透明度影响消息、输入框与设置面板。</p>
+        <p className="caption">数值越低越透明，背景图仅保存在本机。</p>
       </details>
       <details><summary>主题与恢复默认</summary><label>主题<select value={value.theme} onChange={event => update({ theme: event.target.value as Appearance['theme'] })}><option value="system">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select></label><div className="palette-options" role="group" aria-label="主题配色">{([["sky", "晴空蓝"], ["sage", "松叶绿"], ["rose", "蔷薇粉"], ["lavender", "暮光紫"], ["amber", "暖茶棕"]] as const).map(([key, label]) => <button key={key} type="button" data-swatch={key} aria-pressed={(value.palette || "sky") === key} onClick={() => update({ palette: key })}><span aria-hidden="true" />{label}</button>)}</div><button className="secondary" onClick={() => save(defaultAppearance, { removeBackground: true, removeFont: true })}>恢复默认外观</button></details>
     </fieldset>

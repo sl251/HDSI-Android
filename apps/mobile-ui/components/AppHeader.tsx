@@ -68,7 +68,7 @@ export function AppHeader({
                     </span>
                     <span className="character-dropdown-name">{saved.card.name}</span>
                   </span>
-                  <small>{saved.id === selected ? '当前故事' : '继续故事 →'}</small>
+                  {saved.id === selected && <small>当前故事</small>}
                 </button>
               ))}
               {!cards.length && <p className="character-dropdown-empty">还没有角色，先导入或创建一个吧。</p>}
@@ -90,7 +90,6 @@ export function AppHeader({
               </span>
               <span className="character-dropdown-library-copy">
                 <strong>人格与角色库</strong>
-                <small>导入 · 创建 · 修改人设</small>
               </span>
               <span className="character-dropdown-library-arrow" aria-hidden="true">→</span>
             </button>

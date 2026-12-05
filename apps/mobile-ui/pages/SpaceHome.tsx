@@ -40,7 +40,7 @@ export function SpaceHome({ wake, wakeStatusNote, busy, sending, healthy, rest, 
           {runtime?.state === 'installing' && <button type="button" className="text-button" onClick={cancelInstall}>取消准备</button>}
         </div>
       ) : healthy ? (
-        <button type="button" className="secondary wide space-wake-action" disabled={busy || sending} onClick={rest}>让故事休息一下</button>
+        <button type="button" className="secondary wide space-wake-action" disabled={busy || sending} onClick={rest}>暂停故事</button>
       ) : (
         <button type="button" className="primary wide wake-button space-wake-action" disabled={chatWakeDisabled} onClick={triggerPrimaryWake}>{wakeActionLabel}<Icon name="arrow" /></button>
       )}
@@ -60,13 +60,13 @@ export function SpaceHome({ wake, wakeStatusNote, busy, sending, healthy, rest, 
                 key={item.key}
                 onClick={() => openSpace(item.key, 1)}
               >
-                <span>{item.label}<small>{item.caption}</small></span>
+                <span>{item.label}</span>
               </button>
             )
           })}
           {section.includeInbox && (
             <button className="settings-entry" onClick={() => openInbox('space', 1)}>
-              <span>外部连接与信箱<small>来信、QQ 接入与会话管理{inboxUnread > 0 ? ` · ${inboxUnread} 条未读` : ''}</small></span>
+              <span>外部连接与信箱{inboxUnread > 0 && <small>{inboxUnread} 条未读</small>}</span>
             </button>
           )}
         </div>
