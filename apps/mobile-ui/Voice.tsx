@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import type { NativeBridge, VoiceState, MessageAudio, VoiceBinding, Voice } from '../../packages/contracts'
 import { emptyVoiceState, messageAudio, voiceResultLabel } from '../../packages/contracts'
 import { MessageContent } from './MessageContent'
@@ -76,7 +77,8 @@ function VoiceWorkbench({ bridge, state, accept, native, close, notify }: { brid
     if (!result) { notify('暂时无法生成试听，请检查密钥、网络或语音服务状态。'); return }
     setSample((await bridge.voiceAudio({ audioId: result.audioId })).dataUri)
   })
-  return <div className="modal-backdrop"><section className="modal voice-workbench" role="dialog" aria-modal="true" aria-label="音色工作台"><div className="section-title"><h2>音色工作台</h2><button autoFocus disabled={busy} aria-label="关闭音色工作台" onClick={close}>×</button></div>
+  // Keep the dialog above the settings transition and sticky header.
+  return createPortal(<div className="modal-backdrop"><section className="modal voice-workbench" role="dialog" aria-modal="true" aria-label="音色工作台"><div className="section-title"><h2>音色工作台</h2><button autoFocus disabled={busy} aria-label="关闭音色工作台" onClick={close}>×</button></div>
     <p className="caption">参考音频会在合成时发送给 Mimo。录音最长 60 秒；导入最长 180 秒、10 MiB。</p>
     <label>创建方式<select aria-label="创建方式" value={type} disabled={recording || busy} onChange={e => { setType(e.target.value as typeof type); setSample(undefined) }}><option value="design">描述音色</option><option value="reference">录音或导入参考音频</option></select></label>
     {type === 'design' ? <label>音色描述<textarea rows={3} maxLength={2000} value={description} placeholder="例如：温暖清亮的女声，语速舒缓，带一点笑意" onChange={e => setDescription(e.target.value)} /></label> : <><div className="actions"><button disabled={!native || busy || recording} onClick={() => void action(async () => { const result = await bridge.pickVoiceAudio(); if (result.cancelled) return; const audio = messageAudio(result); if (audio) { setReference(audio); setSample((await bridge.voiceAudio({ audioId: audio.audioId })).dataUri) } })}>导入 wav / mp3</button><button disabled={!native || busy} onClick={() => recording ? void stop() : void action(async () => { await bridge.startVoiceRecording(); setRecording(true) })}>{recording ? '结束录音' : '开始录音'}</button></div>{recording && <p role="status">正在录音… 最长 60 秒</p>}{reference && <p className="caption">参考音频 · {Math.ceil(reference.duration)} 秒</p>}</>}
@@ -84,5 +86,5 @@ function VoiceWorkbench({ bridge, state, accept, native, close, notify }: { brid
     <button disabled={!native || busy || recording || !draft.value} onClick={() => void preview({ draft })}>生成试听</button>
     <label>音色名称<input value={name} maxLength={64} onChange={e => setName(e.target.value)} /></label><button className="primary" disabled={!native || busy || recording || !name.trim() || !draft.value} onClick={() => void action(async () => { accept(await bridge.saveVoice({ name: name.trim(), ...draft })); setName(''); notify('音色已保存。') })}>保存音色</button>
     <h3>音色库</h3><div className="voice-library">{state.voices.map(v => <article key={v.id}><b>{v.name}</b><small>{v.type === 'builtin' ? '内置' : v.type === 'design' ? '描述音色' : '参考音频'}</small><div className="actions"><button disabled={!native || busy || recording} onClick={() => void preview({ voiceId: v.id })}>试听 {v.name}</button>{v.type !== 'builtin' && <><button disabled={busy} onClick={() => { setRenaming(v.id); setRename(v.name) }}>改名</button><button className="danger" disabled={busy} onClick={() => setDeleteId(v.id)}>删除</button></>}</div>{renaming === v.id && <label>新音色名称<input aria-label="新音色名称" value={rename} maxLength={64} onChange={e => setRename(e.target.value)} /><button disabled={busy || !rename.trim()} onClick={() => void action(async () => { accept(await bridge.saveVoice({ id: v.id, name: rename.trim() })); setRenaming('') })}>保存新名称</button></label>}{deleteId === v.id && <div><p>删除音色后，绑定回退全局默认；已有语音保留。</p><button disabled={busy} onClick={() => void action(async () => { accept(await bridge.deleteVoice({ id: v.id })); setDeleteId('') })}>确认删除音色</button><button onClick={() => setDeleteId('')}>取消</button></div>}</article>)}</div>
-  </section></div>
+  </section></div>, document.body)
 }

@@ -65,7 +65,7 @@ try {
   await page.evaluate(() => { fixture.holdDiagnostics = true; fixture.releaseDiagnostics = null })
   await page.waitForFunction(() => !!fixture.releaseDiagnostics)
   await page.getByRole('button', { name: '切换角色或故事', exact: true }).click()
-  await page.getByRole('button', { name: /另一角色.*继续故事/ }).click()
+  await page.locator('#header-character-dropdown').getByRole('button', { name: '另一角色', exact: true }).click()
   await page.waitForFunction(() => fixture.selected === 'second')
   await page.evaluate(() => { fixture.holdDiagnostics = false; fixture.releaseDiagnostics() })
   await page.waitForTimeout(1200)
