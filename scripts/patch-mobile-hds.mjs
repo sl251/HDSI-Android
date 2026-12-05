@@ -2,7 +2,7 @@ import { pathToFileURL } from 'node:url'
 import { resolve } from 'node:path'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 
-// Keep the complete mobile delta against pristine rc57 reviewable as a unified
+// Keep the complete mobile delta against pristine 1.0.1 reviewable as a unified
 // diff. Each hunk includes context and must match exactly once: upstream drift
 // fails loudly instead of silently dropping a mobile integration.
 function readPatches(file) {
@@ -26,8 +26,7 @@ function readPatches(file) {
   }
   return patches
 }
-export const mobilePatches = readPatches('./mobile-hds-rc57.patch')
-export const mobileTestPatches = readPatches('./mobile-hds-rc56-tests.patch')
+export const mobilePatches = readPatches('./mobile-hds-1.0.1.patch')
 
 export function applyMobilePatches(source, name, patches = mobilePatches) {
   source = source.replace(/\r\n/g, '\n')
@@ -47,18 +46,13 @@ export function applyMobilePatches(source, name, patches = mobilePatches) {
 export function patchMobile(directory = 'upstream/hds-interlude/src') {
   // Validate the entire replay before writing any file.
   const outputs = []
-  for (const [base, patches] of [[directory, mobilePatches], [resolve(directory, '../test'), mobileTestPatches]]) {
-    // Source-only fixtures need no vendored test clock correction.
-    if (patches === mobileTestPatches && !existsSync(base)) continue
-    for (const name of Object.keys(patches)) {
-      const path = resolve(base, name)
-      if (patches === mobileTestPatches && !existsSync(path)) continue
-      const source = existsSync(path) ? readFileSync(path, 'utf8') : patches[name][0]?.before === '' ? '' : readFileSync(path, 'utf8')
-      outputs.push([path, applyMobilePatches(source, name, patches)])
-    }
+  for (const [name, patches] of Object.entries(mobilePatches)) {
+    const path = resolve(directory, name)
+    const source = !existsSync(path) && patches[0]?.before === '' ? '' : readFileSync(path, 'utf8')
+    outputs.push([path, applyMobilePatches(source, name)])
   }
   for (const [path, source] of outputs) writeFileSync(path, source)
-  console.log('Applied rc57 mobile patches: local channel, cards, management, drain, scheduled contact, budget, stickers and voice')
+  console.log('Applied HDS 1.0.1 mobile patch')
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) patchMobile(process.argv[2] ?? 'upstream/hds-interlude/src')

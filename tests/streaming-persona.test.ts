@@ -36,19 +36,28 @@ test('native persona reaches real HDS; SSE delivers once before completion; edit
     host = await startHost(config)
     await host.dispatch('messages.sendLocal', { requestId: 'stream-fixture-001', content: '明天方便来修收音机吗？' })
     const deadline = Date.now() + 25000
-    let history: any[] = []
+    let preview: any
     while (Date.now() < deadline) {
-      history = await host.dispatch('messages.history', {}) as any[]
-      if (history.some(row => row.direction === 'character')) break
+      const experience = await host.dispatch('experience.snapshot', {}) as any
+      preview = experience.streams.find((row: any) => row.status === 'streaming')
+      if (preview) break
       await sleep(100)
     }
     assert.equal(requests[0]?.stream, true)
     for (const marker of ['NATIVE_PROFILE', 'WORLD_MARKER', 'LOCATION_MARKER', 'RELATION_MARKER', 'PERSPECTIVE_MARKER', 'IMPORTED_USER']) assert.match(JSON.stringify(requests[0]), new RegExp(marker))
-    assert.equal(completed, false, 'Reply must be visible while SSE is still open')
-    assert.equal(history.filter(row => row.direction === 'character').length, 1)
-    assert.equal(history.find(row => row.direction === 'character').content, '收到啦，明天来修理铺吧。')
+    assert.equal(completed, false, 'Preview must be visible while SSE is still open')
+    assert.equal(preview?.content, '收到啦，明天来修理铺吧。')
+    let history = await host.dispatch('messages.history', {}) as any[]
+    assert.equal(history.filter(row => row.direction === 'character').length, 0, 'Preview does not imply a delivery receipt')
     const before = await host.dispatch('story.snapshot', {}) as any
     release()
+    const receiptDeadline = Date.now() + 20000
+    while (Date.now() < receiptDeadline) {
+      history = await host.dispatch('messages.history', {}) as any[]
+      if (history.some(row => row.id === preview.id)) break
+      await sleep(100)
+    }
+    assert.equal(history.find(row => row.id === preview.id)?.content, preview.content)
     await host.stop(); host = undefined
     const edited = editPersona(card, { ...card, name: '星禾改名', description: '修改档案 EDITED_PROFILE', hds: { storyDefaults: { ...card.hds!.storyDefaults, relationship: '', perspectives: [], userProfile: '修改用户 EDITED_USER' } } })
     edited.revision = 1

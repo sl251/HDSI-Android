@@ -4,13 +4,13 @@
   "sections": [
     {
       "key": "runtime",
-      "description": "【节奏 5】运行时：消息合并、打字、失败重试与自动生活推进。",
+      "description": "【节奏 5】上下文与运行时：先设置近期剧本预算，再调整消息处理与自动推进。",
       "fields": [
         {
           "key": "userMessageDebounceSeconds",
           "type": "number",
           "default": 2,
-          "description": "短消息合并等待秒数；0 关闭。",
+          "description": "短消息合并静默等待秒数；0 关闭合并。连续输入最多等待 3 秒与本值中的较大值。",
           "min": 0,
           "max": 15
         },
@@ -18,7 +18,6 @@
           "key": "minimumFollowUpCommitmentSeconds",
           "type": "number",
           "default": 300,
-          "description": "承诺最短等待（秒）；最长12小时，过短请求可改用延迟消息。",
           "min": 10,
           "max": 43200,
           "step": 1
@@ -69,12 +68,22 @@
           "min": 0,
           "max": 10,
           "step": 1
+        },
+        {
+          "key": "contextEntryMode",
+          "type": "union",
+          "default": "fixed",
+          "description": "上下文预算：固定沿用原有条目与时间窗；自适应根据对话密度调整，最多 20 条。",
+          "options": [
+            "fixed",
+            "auto"
+          ]
         }
       ]
     },
     {
       "key": "urge",
-      "description": "【节奏 6】Urge 弹性推进：剧本驱动的自动调度，压缩器五档生活节奏×对话密度双因子乘法模型（可选，替代固定间隔）。",
+      "description": "【节奏 6】Urge 弹性推进：依据主叙事回合形成的生活节奏与对话密度安排补写时机（可选，替代固定间隔）。",
       "fields": [
         {
           "key": "enabled",
@@ -93,33 +102,24 @@
             "high",
             "custom"
           ]
-        },
-        {
-          "key": "proactiveWillingnessThreshold",
-          "type": "number",
-          "default": 0.4,
-          "description": "仅 Urge 启用时的主动联系意愿门槛(Agency strict 模式使用;natural/balanced 模式改用 Agency 的 naturalWillingnessThreshold,调这里不生效)；不是发送概率。",
-          "min": 0,
-          "max": 1,
-          "step": 0.05
         }
       ]
     },
     {
       "key": "agency",
-      "description": "【节奏 9】Agency 行动窗口：日程压力、隐私、设备和生活来源的联系条件。",
+      "description": "【节奏 9】Agency 行动窗口（兼容期）：设备、隐私与负荷的场景证据，以及旧部署额度的迁移参数；主动出站额度集中在【运行 9b】设置。",
       "fields": [
         {
           "key": "enabled",
           "type": "boolean",
           "default": false,
-          "description": "启用主体行动窗口。它只判断日程、隐私、设备和生活来源的联系理由，不读取或复用 Alter 情绪值。"
+          "description": "启用设备、隐私与生活负荷的场景证据更新；统一投递策略全为默认值时，也作为旧额度迁移的启用依据。人物联系由主叙事动作形成。"
         },
         {
           "key": "contactMode",
           "type": "union",
           "default": "strict",
-          "description": "主动联系温度。",
+          "description": "兼容迁移模式；当前用于派生默认投递间隔，主叙事依据剧本形成联系动机。",
           "options": [
             "strict",
             "natural",
@@ -130,7 +130,7 @@
           "key": "maxWindowMinutes",
           "type": "number",
           "default": 240,
-          "description": "一张 Agency Window 最长有效时间；过期后必须由新的生活回合重新判断。",
+          "description": "场景证据窗口的最长有效时间（分钟）；过期后由新的生活回合更新。",
           "min": 5,
           "max": 1440,
           "step": 1
@@ -139,7 +139,7 @@
           "key": "minimumProactiveIntervalMinutes",
           "type": "number",
           "default": 60,
-          "description": "同一参与者两次普通主动联系之间的安全间隔；承诺型联系可以绕过。",
+          "description": "兼容迁移：统一投递策略全为默认值且 Agency 开启时，用于派生主动动作最短运行间隔。显式间隔请在统一投递策略中设置。",
           "min": 0,
           "max": 10080,
           "step": 1
@@ -148,7 +148,7 @@
           "key": "naturalWillingnessThreshold",
           "type": "number",
           "default": 0.25,
-          "description": "自然/平衡模式的意愿阈值（严格模式沿用 Urge/运行时阈值）。",
+          "description": "兼容旧配置的意愿阈值；当前动作执行依据剧本动作、渠道权限和投递策略，此值仅保留配置记录。",
           "min": 0,
           "max": 1,
           "step": 0.05
@@ -157,7 +157,7 @@
           "key": "naturalMinimumIntervalMinutes",
           "type": "number",
           "default": 30,
-          "description": "自然/平衡模式的安全间隔分钟；仅当小于严格间隔时生效。",
+          "description": "兼容迁移：自然/平衡模式用于派生运行间隔的分钟数，与严格间隔取较小值。",
           "min": 0,
           "max": 10080,
           "step": 1
@@ -166,9 +166,33 @@
           "key": "proactiveDailyCap",
           "type": "number",
           "default": 3,
-          "description": "每参与者每 24 小时主动联系上限（全模式生效；0 = 不限）。",
+          "description": "兼容迁移：Agency 开启且统一投递策略全为默认值时，派生每目标滚动 24 小时的主动动作上限；0 = 无额外上限。",
           "min": 0,
           "max": 20,
+          "step": 1
+        }
+      ]
+    },
+    {
+      "key": "deliveryPolicy",
+      "description": "【运行 9b】统一投递策略：设置主动动作的部署额度与间隔；显式值优先，全默认时按旧 Agency 配置保守派生。",
+      "fields": [
+        {
+          "key": "proactivePerTargetDailyCap",
+          "type": "number",
+          "default": 0,
+          "description": "每目标滚动 24 小时逻辑主动动作上限；0 = 无额外额度约束（总开关与渠道权限仍作为前提）。全默认值时按旧 Agency 实际生效限制保守派生。",
+          "min": 0,
+          "max": 200,
+          "step": 1
+        },
+        {
+          "key": "minimumRunIntervalMinutes",
+          "type": "number",
+          "default": 0,
+          "description": "逻辑主动动作最短运行间隔（分钟）；0 = 不设间隔。承诺或实际事务类联系沿用兼容的间隔豁免。",
+          "min": 0,
+          "max": 10080,
           "step": 1
         }
       ]
@@ -612,7 +636,7 @@
           "key": "enabled",
           "type": "boolean",
           "default": false,
-          "description": "启用世界事件播种器：后台低频生成与她有关的外部事件（线下通道、NPC），到点以 [世界事件] 条目进入剧本。模型在【必填 2】模型中心的连接上勾选“用于世界播种”选择；未勾选任何连接时本开关无效。"
+          "description": "启用世界事件播种器：后台低频生成环境变化或直接涉及主角的外部事件，到点以 [世界事件] 条目进入剧本。重要性与涉及程度由模型在生成时一并提供，宿主据此计算 T 档；T 档不改变排期。模型在【必填 2】模型中心的连接上勾选“用于世界播种”选择；未勾选任何连接时本开关无效。"
         },
         {
           "key": "cadenceMinutes",
@@ -727,7 +751,7 @@
           "key": "enabled",
           "type": "boolean",
           "default": false,
-          "description": "启用运行时天气注入:从 Open-Meteo(免费无 Key)拉取真实天气,以 [世界事件] 剧本条目注入当前温度与天况。"
+          "description": "启用运行时天气注入：从 Open-Meteo（免费无 Key）拉取真实天气，以 [世界事件] 剧本条目注入温度与天况。天气码、风速和采样变化只影响已纳入事件的 T 档，不新增注入条件。"
         },
         {
           "key": "latitude",

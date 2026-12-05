@@ -92,7 +92,16 @@ test('interrupted stream remains recoverable while confirmed visible delivery ca
   const runtime = experienceRuntime(options)
   runtime.stream({ id: 'turn-id-1', sourceIds: ['message-id-1'], content: '你好', status: 'streaming' }); await runtime.stop()
   const restarted = experienceRuntime(options)
-  try { assert.equal(restarted.snapshot().streams[0].status, 'interrupted'); assert.equal(restarted.failedTurn('message-id-1').content, '你好'); restarted.stream({ id: 'turn-id-2', sourceIds: ['message-id-1'], content: '新的回复', status: 'streaming' }); assert.equal(restarted.takeStream('新的回复。'), 'turn-id-2'); restarted.deliveredStream('turn-id-2'); restarted.stream({ id: 'turn-id-2', sourceIds: ['message-id-1'], status: 'failed' }); assert.throws(() => restarted.failedTurn('message-id-1')) } finally { await restarted.stop() }
+  try {
+    assert.equal(restarted.snapshot().streams[0].status, 'interrupted')
+    assert.equal(restarted.failedTurn('message-id-1').content, '你好')
+    restarted.stream({ id: 'turn-id-2', sourceIds: ['message-id-1'], content: '新的回复', status: 'streaming' })
+    assert.equal(restarted.takeStream('新的回复。', 'unrelated-turn'), undefined)
+    assert.equal(restarted.takeStream('新的回复。', 'turn-id-2'), 'turn-id-2')
+    restarted.deliveredStream('turn-id-2')
+    restarted.stream({ id: 'turn-id-2', sourceIds: ['message-id-1'], status: 'failed' })
+    assert.throws(() => restarted.failedTurn('message-id-1'))
+  } finally { await restarted.stop() }
 })
 
 test('only committed local character decisions create images; user posts, disabled channels and low willingness do not', async () => {

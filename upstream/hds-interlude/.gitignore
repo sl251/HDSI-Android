@@ -25,3 +25,13 @@ credentials.*
 backup/
 dustbin/
 release/smoke-*/
+
+# yakumo client 管线的副产物（client/ 的另一份构建输出；发布用 client-dist/）
+dist/
+rc60.tgz
+dbfile_*
+# 文风拟真度测试的运行产物（设计文档 docs/experiments/2026-11-22-style-realism-test-design.md）
+test/realism/out/
+test/realism/report/
+test/realism/ui-dist/
+test/realism/ui/node_modules/

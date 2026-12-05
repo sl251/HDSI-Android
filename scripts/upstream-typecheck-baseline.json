@@ -1,260 +1,386 @@
 [
   {
+    "file": "upstream/hds-interlude/src/compaction/pipeline.ts",
+    "code": 18048,
+    "line": 523,
+    "column": 30,
+    "message": "'state.scenePresence' is possibly 'undefined'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/console/actions.ts",
+    "code": 2339,
+    "line": 161,
+    "column": 7,
+    "message": "Property 'console' does not exist on type 'Context'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/console/actions.ts",
+    "code": 7031,
+    "line": 161,
+    "column": 51,
+    "message": "Binding element 'cursor' implicitly has an 'any' type."
+  },
+  {
+    "file": "upstream/hds-interlude/src/console/actions.ts",
+    "code": 7031,
+    "line": 161,
+    "column": 59,
+    "message": "Binding element 'limit' implicitly has an 'any' type."
+  },
+  {
+    "file": "upstream/hds-interlude/src/console/actions.ts",
+    "code": 2339,
+    "line": 162,
+    "column": 7,
+    "message": "Property 'console' does not exist on type 'Context'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/console/actions.ts",
+    "code": 7031,
+    "line": 162,
+    "column": 50,
+    "message": "Binding element 'id' implicitly has an 'any' type."
+  },
+  {
+    "file": "upstream/hds-interlude/src/console/actions.ts",
+    "code": 2339,
+    "line": 163,
+    "column": 7,
+    "message": "Property 'console' does not exist on type 'Context'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/console/actions.ts",
+    "code": 7031,
+    "line": 163,
+    "column": 53,
+    "message": "Binding element 'id' implicitly has an 'any' type."
+  },
+  {
+    "file": "upstream/hds-interlude/src/console/actions.ts",
+    "code": 2339,
+    "line": 164,
+    "column": 7,
+    "message": "Property 'console' does not exist on type 'Context'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/console/actions.ts",
+    "code": 7031,
+    "line": 164,
+    "column": 53,
+    "message": "Binding element 'id' implicitly has an 'any' type."
+  },
+  {
+    "file": "upstream/hds-interlude/src/console/actions.ts",
+    "code": 7031,
+    "line": 164,
+    "column": 57,
+    "message": "Binding element 'outcome' implicitly has an 'any' type."
+  },
+  {
+    "file": "upstream/hds-interlude/src/console/config-center.ts",
+    "code": 2664,
+    "line": 25,
+    "column": 16,
+    "message": "Invalid module name in augmentation, module '@koishijs/console' cannot be found."
+  },
+  {
+    "file": "upstream/hds-interlude/src/console/config-center.ts",
+    "code": 18048,
+    "line": 53,
+    "column": 28,
+    "message": "'nodes.model.dict' is possibly 'undefined'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/console/config-center.ts",
+    "code": 18048,
+    "line": 54,
+    "column": 29,
+    "message": "'nodes.model.dict' is possibly 'undefined'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/console/config-center.ts",
+    "code": 18048,
+    "line": 55,
+    "column": 28,
+    "message": "'nodes.model.dict' is possibly 'undefined'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/console/config-center.ts",
+    "code": 18048,
+    "line": 57,
+    "column": 51,
+    "message": "'nodes.storyDefaults.dict' is possibly 'undefined'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/console/config-center.ts",
+    "code": 18048,
+    "line": 62,
+    "column": 60,
+    "message": "'node.dict' is possibly 'undefined'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/console/config-center.ts",
+    "code": 2532,
+    "line": 73,
+    "column": 27,
+    "message": "Object is possibly 'undefined'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/console/config-center.ts",
+    "code": 2532,
+    "line": 195,
+    "column": 65,
+    "message": "Object is possibly 'undefined'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/console/config-center.ts",
+    "code": 2339,
+    "line": 242,
+    "column": 7,
+    "message": "Property 'console' does not exist on type 'Context'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/console/config-center.ts",
+    "code": 7006,
+    "line": 242,
+    "column": 54,
+    "message": "Parameter 'section' implicitly has an 'any' type."
+  },
+  {
+    "file": "upstream/hds-interlude/src/console/config-center.ts",
+    "code": 2339,
+    "line": 243,
+    "column": 7,
+    "message": "Property 'console' does not exist on type 'Context'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/console/config-center.ts",
+    "code": 7006,
+    "line": 243,
+    "column": 55,
+    "message": "Parameter 'input' implicitly has an 'any' type."
+  },
+  {
+    "file": "upstream/hds-interlude/src/console/index.ts",
+    "code": 2307,
+    "line": 8,
+    "column": 29,
+    "message": "Cannot find module '@koishijs/console' or its corresponding type declarations."
+  },
+  {
+    "file": "upstream/hds-interlude/src/console/index.ts",
+    "code": 2664,
+    "line": 63,
+    "column": 16,
+    "message": "Invalid module name in augmentation, module '@koishijs/console' cannot be found."
+  },
+  {
+    "file": "upstream/hds-interlude/src/console/index.ts",
+    "code": 2339,
+    "line": 101,
+    "column": 7,
+    "message": "Property 'console' does not exist on type 'Context'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/console/index.ts",
+    "code": 2339,
+    "line": 112,
+    "column": 9,
+    "message": "Property 'console' does not exist on type 'Context'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/console/rpc.ts",
+    "code": 2664,
+    "line": 21,
+    "column": 16,
+    "message": "Invalid module name in augmentation, module '@koishijs/console' cannot be found."
+  },
+  {
+    "file": "upstream/hds-interlude/src/console/rpc.ts",
+    "code": 2339,
+    "line": 31,
+    "column": 7,
+    "message": "Property 'console' does not exist on type 'Context'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/console/rpc.ts",
+    "code": 7006,
+    "line": 31,
+    "column": 47,
+    "message": "Parameter 'section' implicitly has an 'any' type."
+  },
+  {
+    "file": "upstream/hds-interlude/src/console/rpc.ts",
+    "code": 2339,
+    "line": 32,
+    "column": 7,
+    "message": "Property 'console' does not exist on type 'Context'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/console/rpc.ts",
+    "code": 7031,
+    "line": 32,
+    "column": 50,
+    "message": "Binding element 'section' implicitly has an 'any' type."
+  },
+  {
+    "file": "upstream/hds-interlude/src/console/rpc.ts",
+    "code": 7031,
+    "line": 32,
+    "column": 59,
+    "message": "Binding element 'values' implicitly has an 'any' type."
+  },
+  {
+    "file": "upstream/hds-interlude/src/delivery/pipeline.ts",
+    "code": 18048,
+    "line": 771,
+    "column": 23,
+    "message": "'selectedEndpoint' is possibly 'undefined'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/delivery/pipeline.ts",
+    "code": 18048,
+    "line": 772,
+    "column": 32,
+    "message": "'selectedEndpoint' is possibly 'undefined'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/delivery/pipeline.ts",
+    "code": 18048,
+    "line": 784,
+    "column": 11,
+    "message": "'fallbackAddress' is possibly 'undefined'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/delivery/pipeline.ts",
+    "code": 18048,
+    "line": 787,
+    "column": 47,
+    "message": "'fallbackAddress' is possibly 'undefined'."
+  },
+  {
     "file": "upstream/hds-interlude/src/desktop-bridge.ts",
     "code": 18048,
-    "line": 307,
+    "line": 312,
     "column": 38,
     "message": "'port' is possibly 'undefined'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2322,
-    "line": 550,
+    "line": 237,
+    "column": 7,
+    "message": "Type 'Schema<ObjectS<{ contextEntryLimit: Schema<number, number>; contextEntryMode: Schema<\"fixed\" | \"auto\", \"fixed\" | \"auto\">; contextTimeWindowMinutes: Schema<number, number>; ... 32 more ...; restWindows: Schema<...>; }>, ObjectT<...>>' is not assignable to type 'Schema<RuntimeConfig>'.\n  The types returned by 'computed(...)' are incompatible between these types.\n    Type 'Schema<Computed<ObjectS<{ contextEntryLimit: Schema<number, number>; contextEntryMode: Schema<\"fixed\" | \"auto\", \"fixed\" | \"auto\">; contextTimeWindowMinutes: Schema<number, number>; ... 32 more ...; restWindows: Schema<...>; }>>, Computed<...>>' is not assignable to type 'Schema<Computed<RuntimeConfig>, Computed<RuntimeConfig>>'.\n      Types of parameters 'data' and 'data' are incompatible.\n        Type 'Computed<RuntimeConfig> | null | undefined' is not assignable to type 'Computed<ObjectS<{ contextEntryLimit: Schema<number, number>; contextEntryMode: Schema<\"fixed\" | \"auto\", \"fixed\" | \"auto\">; contextTimeWindowMinutes: Schema<number, number>; ... 32 more ...; restWindows: Schema<...>; }>> | null | undefined'.\n          Type 'RuntimeConfig' is not assignable to type 'Computed<ObjectS<{ contextEntryLimit: Schema<number, number>; contextEntryMode: Schema<\"fixed\" | \"auto\", \"fixed\" | \"auto\">; contextTimeWindowMinutes: Schema<number, number>; ... 32 more ...; restWindows: Schema<...>; }>> | null | undefined'.\n            Type 'RuntimeConfig' is not assignable to type 'ObjectS<{ contextEntryLimit: Schema<number, number>; contextEntryMode: Schema<\"fixed\" | \"auto\", \"fixed\" | \"auto\">; contextTimeWindowMinutes: Schema<number, number>; ... 32 more ...; restWindows: Schema<...>; }>'.\n              Type 'RuntimeConfig' is not assignable to type '{ contextEntryLimit?: number | null | undefined; contextEntryMode?: \"fixed\" | \"auto\" | null | undefined; contextTimeWindowMinutes?: number | null | undefined; contextEntry?: ({ ...; } & Dict) | null | undefined; ... 31 more ...; restWindows?: RestWindow[] | ... 1 more ... | undefined; }'.\n                Types of property 'contextEntry' are incompatible.\n                  Type '{ private?: unknown; group?: unknown; } | undefined' is not assignable to type '({ private?: ({ mode?: \"fixed\" | \"auto\" | \"inherit\" | null | undefined; tiers?: ({ burst?: number | null | undefined; high?: number | null | undefined; low?: number | null | undefined; advance?: number | ... 1 more ... | undefined; } & Dict) | null | undefined; } & Dict) | null | undefined; group?: ({ ...; } & Dict)...'.\n                    Type '{ private?: unknown; group?: unknown; }' is not assignable to type '{ private?: ({ mode?: \"fixed\" | \"auto\" | \"inherit\" | null | undefined; tiers?: ({ burst?: number | null | undefined; high?: number | null | undefined; low?: number | null | undefined; advance?: number | ... 1 more ... | undefined; } & Dict) | null | undefined; } & Dict) | null | undefined; group?: ({ ...; } & Dict) ...'.\n                      Type '{ private?: unknown; group?: unknown; }' is not assignable to type '{ private?: ({ mode?: \"fixed\" | \"auto\" | \"inherit\" | null | undefined; tiers?: ({ burst?: number | null | undefined; high?: number | null | undefined; low?: number | null | undefined; advance?: number | ... 1 more ... | undefined; } & Dict) | null | undefined; } & Dict) | null | undefined; group?: ({ ...; } & Dict) ...'.\n                        Types of property 'private' are incompatible.\n                          Type 'unknown' is not assignable to type '({ mode?: \"fixed\" | \"auto\" | \"inherit\" | null | undefined; tiers?: ({ burst?: number | null | undefined; high?: number | null | undefined; low?: number | null | undefined; advance?: number | ... 1 more ... | undefined; } & Dict) | null | undefined; } & Dict) | null | undefined'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/index.ts",
+    "code": 2322,
+    "line": 600,
     "column": 14,
-    "message": "Type 'Schema<ObjectS<{ presetSync: Schema<ObjectS<{ enabled: Schema<boolean, boolean>; baseUrl: Schema<string, string>; shareCode: Schema<string, string>; autoUpdate: Schema<boolean, boolean>; sections: Schema<...>; applyToCurrentStory: Schema<...>; }>, ObjectT<...>>; ... 21 more ...; chatRhythm: Schema<...>; }>, ObjectT<...' is not assignable to type 'Schema<Config>'.\n  The types returned by 'computed(...)' are incompatible between these types.\n    Type 'Schema<Computed<ObjectS<{ presetSync: Schema<ObjectS<{ enabled: Schema<boolean, boolean>; baseUrl: Schema<string, string>; shareCode: Schema<string, string>; autoUpdate: Schema<boolean, boolean>; sections: Schema<...>; applyToCurrentStory: Schema<...>; }>, ObjectT<...>>; ... 21 more ...; chatRhythm: Schema<...>; }>>...' is not assignable to type 'Schema<Computed<Config>, Computed<Config>>'.\n      Types of parameters 'data' and 'data' are incompatible.\n        Type 'Computed<Config> | null | undefined' is not assignable to type 'Computed<ObjectS<{ presetSync: Schema<ObjectS<{ enabled: Schema<boolean, boolean>; baseUrl: Schema<string, string>; shareCode: Schema<string, string>; autoUpdate: Schema<boolean, boolean>; sections: Schema<...>; applyToCurrentStory: Schema<...>; }>, ObjectT<...>>; ... 21 more ...; chatRhythm: Schema<...>; }>> | null...'.\n          Type 'Config' is not assignable to type 'Computed<ObjectS<{ presetSync: Schema<ObjectS<{ enabled: Schema<boolean, boolean>; baseUrl: Schema<string, string>; shareCode: Schema<string, string>; autoUpdate: Schema<boolean, boolean>; sections: Schema<...>; applyToCurrentStory: Schema<...>; }>, ObjectT<...>>; ... 21 more ...; chatRhythm: Schema<...>; }>> | null...'.\n            Type 'Config' is not assignable to type 'ObjectS<{ presetSync: Schema<ObjectS<{ enabled: Schema<boolean, boolean>; baseUrl: Schema<string, string>; shareCode: Schema<string, string>; autoUpdate: Schema<boolean, boolean>; sections: Schema<...>; applyToCurrentStory: Schema<...>; }>, ObjectT<...>>; ... 21 more ...; chatRhythm: Schema<...>; }>'.\n              Type 'Config' is not assignable to type '{ presetSync?: ({ enabled?: boolean | null | undefined; baseUrl?: string | null | undefined; shareCode?: string | null | undefined; autoUpdate?: boolean | null | undefined; sections?: string[] | ... 1 more ... | undefined; applyToCurrentStory?: boolean | ... 1 more ... | undefined; } & Dict) | null | undefined; ... ...'.\n                Types of property 'worldSeeder' are incompatible.\n                  Type 'unknown' is not assignable to type '({ enabled?: boolean | null | undefined; cadenceMinutes?: number | null | undefined; maxPending?: number | null | undefined; dailyCap?: number | null | undefined; maxHorizonHours?: number | ... 1 more ... | undefined; temperature?: number | ... 1 more ... | undefined; maxTokens?: number | ... 1 more ... | undefined;...'."
+    "message": "Type 'Schema<ObjectS<{ presetSync: Schema<ObjectS<{ enabled: Schema<boolean, boolean>; baseUrl: Schema<string, string>; shareCode: Schema<string, string>; sections: Schema<string[], string[]>; applyToCurrentStory: Schema<...>; }>, ObjectT<...>>; ... 24 more ...; chatRhythm: Schema<...>; }>, ObjectT<...>>' is not assignable to type 'Schema<Config>'.\n  The types returned by 'computed(...)' are incompatible between these types.\n    Type 'Schema<Computed<ObjectS<{ presetSync: Schema<ObjectS<{ enabled: Schema<boolean, boolean>; baseUrl: Schema<string, string>; shareCode: Schema<string, string>; sections: Schema<string[], string[]>; applyToCurrentStory: Schema<...>; }>, ObjectT<...>>; ... 24 more ...; chatRhythm: Schema<...>; }>>, Computed<...>>' is not assignable to type 'Schema<Computed<Config>, Computed<Config>>'.\n      Types of parameters 'data' and 'data' are incompatible.\n        Type 'Computed<Config> | null | undefined' is not assignable to type 'Computed<ObjectS<{ presetSync: Schema<ObjectS<{ enabled: Schema<boolean, boolean>; baseUrl: Schema<string, string>; shareCode: Schema<string, string>; sections: Schema<string[], string[]>; applyToCurrentStory: Schema<...>; }>, ObjectT<...>>; ... 24 more ...; chatRhythm: Schema<...>; }>> | null | undefined'.\n          Type 'Config' is not assignable to type 'Computed<ObjectS<{ presetSync: Schema<ObjectS<{ enabled: Schema<boolean, boolean>; baseUrl: Schema<string, string>; shareCode: Schema<string, string>; sections: Schema<string[], string[]>; applyToCurrentStory: Schema<...>; }>, ObjectT<...>>; ... 24 more ...; chatRhythm: Schema<...>; }>> | null | undefined'.\n            Type 'Config' is not assignable to type 'ObjectS<{ presetSync: Schema<ObjectS<{ enabled: Schema<boolean, boolean>; baseUrl: Schema<string, string>; shareCode: Schema<string, string>; sections: Schema<string[], string[]>; applyToCurrentStory: Schema<...>; }>, ObjectT<...>>; ... 24 more ...; chatRhythm: Schema<...>; }>'.\n              Type 'Config' is not assignable to type '{ presetSync?: ({ enabled?: boolean | null | undefined; baseUrl?: string | null | undefined; shareCode?: string | null | undefined; sections?: string[] | null | undefined; applyToCurrentStory?: boolean | ... 1 more ... | undefined; } & Dict) | null | undefined; ... 24 more ...; chatRhythm?: ChatRhythmConfig | ... 1 ...'.\n                Types of property 'deliveryPolicy' are incompatible.\n                  Type 'unknown' is not assignable to type '({ proactivePerTargetDailyCap?: number | null | undefined; minimumRunIntervalMinutes?: number | null | undefined; deferralValidityMinutes?: number | null | undefined; } & Dict) | null | undefined'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
-    "line": 659,
+    "line": 765,
     "column": 55,
     "message": "Argument of type 'string | undefined' is not assignable to parameter of type 'string'.\n  Type 'undefined' is not assignable to type 'string'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
-    "line": 662,
+    "line": 768,
     "column": 75,
     "message": "Argument of type 'string | undefined' is not assignable to parameter of type 'string'.\n  Type 'undefined' is not assignable to type 'string'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
-    "line": 717,
+    "line": 822,
     "column": 96,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
-    "line": 720,
+    "line": 825,
     "column": 58,
-    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
-  },
-  {
-    "file": "upstream/hds-interlude/src/index.ts",
-    "code": 2345,
-    "line": 723,
-    "column": 70,
-    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
-  },
-  {
-    "file": "upstream/hds-interlude/src/index.ts",
-    "code": 2345,
-    "line": 727,
-    "column": 36,
-    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
-  },
-  {
-    "file": "upstream/hds-interlude/src/index.ts",
-    "code": 2345,
-    "line": 728,
-    "column": 49,
-    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
-  },
-  {
-    "file": "upstream/hds-interlude/src/index.ts",
-    "code": 2345,
-    "line": 742,
-    "column": 36,
-    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
-  },
-  {
-    "file": "upstream/hds-interlude/src/index.ts",
-    "code": 2345,
-    "line": 743,
-    "column": 49,
-    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
-  },
-  {
-    "file": "upstream/hds-interlude/src/index.ts",
-    "code": 2345,
-    "line": 754,
-    "column": 36,
-    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
-  },
-  {
-    "file": "upstream/hds-interlude/src/index.ts",
-    "code": 2345,
-    "line": 769,
-    "column": 36,
-    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
-  },
-  {
-    "file": "upstream/hds-interlude/src/index.ts",
-    "code": 2345,
-    "line": 778,
-    "column": 36,
-    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
-  },
-  {
-    "file": "upstream/hds-interlude/src/index.ts",
-    "code": 2345,
-    "line": 788,
-    "column": 36,
-    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
-  },
-  {
-    "file": "upstream/hds-interlude/src/index.ts",
-    "code": 2345,
-    "line": 789,
-    "column": 49,
-    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
-  },
-  {
-    "file": "upstream/hds-interlude/src/index.ts",
-    "code": 2345,
-    "line": 812,
-    "column": 36,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
     "line": 828,
-    "column": 49,
+    "column": 70,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
-    "line": 849,
-    "column": 58,
-    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
-  },
-  {
-    "file": "upstream/hds-interlude/src/index.ts",
-    "code": 2345,
-    "line": 852,
-    "column": 58,
-    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
-  },
-  {
-    "file": "upstream/hds-interlude/src/index.ts",
-    "code": 2345,
-    "line": 856,
+    "line": 832,
     "column": 36,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
-    "line": 857,
+    "line": 833,
     "column": 49,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
-    "line": 866,
+    "line": 847,
     "column": 36,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
-    "line": 867,
-    "column": 34,
-    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
-  },
-  {
-    "file": "upstream/hds-interlude/src/index.ts",
-    "code": 2345,
-    "line": 868,
+    "line": 848,
     "column": 49,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
-    "line": 876,
-    "column": 49,
-    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
-  },
-  {
-    "file": "upstream/hds-interlude/src/index.ts",
-    "code": 2345,
-    "line": 878,
-    "column": 57,
-    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
-  },
-  {
-    "file": "upstream/hds-interlude/src/index.ts",
-    "code": 2345,
-    "line": 888,
-    "column": 49,
-    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
-  },
-  {
-    "file": "upstream/hds-interlude/src/index.ts",
-    "code": 2345,
-    "line": 890,
-    "column": 57,
-    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
-  },
-  {
-    "file": "upstream/hds-interlude/src/index.ts",
-    "code": 2345,
-    "line": 898,
-    "column": 49,
-    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
-  },
-  {
-    "file": "upstream/hds-interlude/src/index.ts",
-    "code": 2345,
-    "line": 900,
-    "column": 57,
-    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
-  },
-  {
-    "file": "upstream/hds-interlude/src/index.ts",
-    "code": 18048,
-    "line": 908,
-    "column": 45,
-    "message": "'session' is possibly 'undefined'."
-  },
-  {
-    "file": "upstream/hds-interlude/src/index.ts",
-    "code": 2345,
-    "line": 919,
+    "line": 859,
     "column": 36,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
-    "line": 920,
-    "column": 49,
-    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
-  },
-  {
-    "file": "upstream/hds-interlude/src/index.ts",
-    "code": 2345,
-    "line": 928,
+    "line": 874,
     "column": 36,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
-    "line": 929,
+    "line": 883,
+    "column": 36,
+    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/index.ts",
+    "code": 2345,
+    "line": 893,
+    "column": 36,
+    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/index.ts",
+    "code": 2345,
+    "line": 894,
     "column": 49,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
-    "line": 938,
+    "line": 917,
     "column": 36,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
@@ -268,29 +394,15 @@
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
-    "line": 946,
-    "column": 36,
+    "line": 960,
+    "column": 58,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
-    "line": 947,
-    "column": 49,
-    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
-  },
-  {
-    "file": "upstream/hds-interlude/src/index.ts",
-    "code": 2345,
-    "line": 956,
-    "column": 36,
-    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
-  },
-  {
-    "file": "upstream/hds-interlude/src/index.ts",
-    "code": 2345,
-    "line": 958,
-    "column": 49,
+    "line": 963,
+    "column": 58,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
   {
@@ -310,84 +422,84 @@
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
-    "line": 975,
+    "line": 977,
     "column": 36,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
-    "line": 976,
+    "line": 978,
+    "column": 34,
+    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/index.ts",
+    "code": 2345,
+    "line": 979,
     "column": 49,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
-    "line": 991,
-    "column": 36,
+    "line": 987,
+    "column": 49,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
-    "line": 992,
-    "column": 49,
+    "line": 989,
+    "column": 57,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
     "line": 999,
-    "column": 36,
-    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
-  },
-  {
-    "file": "upstream/hds-interlude/src/index.ts",
-    "code": 2345,
-    "line": 1000,
     "column": 49,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
-    "line": 1015,
-    "column": 36,
+    "line": 1001,
+    "column": 57,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
-    "line": 1016,
+    "line": 1009,
     "column": 49,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
-    "line": 1023,
-    "column": 36,
+    "line": 1011,
+    "column": 57,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
+    "code": 18048,
+    "line": 1019,
+    "column": 45,
+    "message": "'session' is possibly 'undefined'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
-    "line": 1024,
-    "column": 49,
+    "line": 1030,
+    "column": 36,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
     "line": 1031,
-    "column": 36,
-    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
-  },
-  {
-    "file": "upstream/hds-interlude/src/index.ts",
-    "code": 2345,
-    "line": 1034,
     "column": 49,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
@@ -395,197 +507,449 @@
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
     "line": 1039,
-    "column": 34,
-    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
-  },
-  {
-    "file": "upstream/hds-interlude/src/index.ts",
-    "code": 2345,
-    "line": 1047,
-    "column": 49,
-    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
-  },
-  {
-    "file": "upstream/hds-interlude/src/index.ts",
-    "code": 2345,
-    "line": 1064,
     "column": 36,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
-    "line": 1065,
+    "line": 1040,
     "column": 49,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
-    "line": 1073,
+    "line": 1049,
+    "column": 36,
+    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/index.ts",
+    "code": 2345,
+    "line": 1050,
     "column": 49,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
-    "line": 1096,
-    "column": 53,
+    "line": 1057,
+    "column": 36,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
-    "line": 1099,
-    "column": 53,
+    "line": 1058,
+    "column": 49,
+    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/index.ts",
+    "code": 2345,
+    "line": 1067,
+    "column": 36,
+    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/index.ts",
+    "code": 2345,
+    "line": 1069,
+    "column": 49,
+    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/index.ts",
+    "code": 2345,
+    "line": 1078,
+    "column": 36,
+    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/index.ts",
+    "code": 2345,
+    "line": 1079,
+    "column": 49,
+    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/index.ts",
+    "code": 2345,
+    "line": 1086,
+    "column": 36,
+    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/index.ts",
+    "code": 2345,
+    "line": 1087,
+    "column": 49,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
     "line": 1102,
-    "column": 40,
+    "column": 36,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
     "line": 1103,
+    "column": 49,
+    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/index.ts",
+    "code": 2345,
+    "line": 1110,
+    "column": 36,
+    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/index.ts",
+    "code": 2345,
+    "line": 1111,
+    "column": 49,
+    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/index.ts",
+    "code": 2345,
+    "line": 1126,
+    "column": 36,
+    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/index.ts",
+    "code": 2345,
+    "line": 1127,
+    "column": 49,
+    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/index.ts",
+    "code": 2345,
+    "line": 1134,
+    "column": 36,
+    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/index.ts",
+    "code": 2345,
+    "line": 1135,
+    "column": 49,
+    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/index.ts",
+    "code": 2345,
+    "line": 1142,
+    "column": 36,
+    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/index.ts",
+    "code": 2345,
+    "line": 1145,
+    "column": 49,
+    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/index.ts",
+    "code": 2345,
+    "line": 1150,
+    "column": 34,
+    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/index.ts",
+    "code": 2345,
+    "line": 1158,
+    "column": 49,
+    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/index.ts",
+    "code": 2345,
+    "line": 1186,
+    "column": 49,
+    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/index.ts",
+    "code": 2345,
+    "line": 1193,
+    "column": 50,
+    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/index.ts",
+    "code": 2345,
+    "line": 1200,
+    "column": 49,
+    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/index.ts",
+    "code": 2345,
+    "line": 1217,
+    "column": 36,
+    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/index.ts",
+    "code": 2345,
+    "line": 1218,
+    "column": 49,
+    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/index.ts",
+    "code": 2345,
+    "line": 1226,
+    "column": 49,
+    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/index.ts",
+    "code": 2345,
+    "line": 1249,
+    "column": 53,
+    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/index.ts",
+    "code": 2345,
+    "line": 1252,
+    "column": 53,
+    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/index.ts",
+    "code": 2345,
+    "line": 1256,
+    "column": 36,
+    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/index.ts",
+    "code": 2345,
+    "line": 1289,
     "column": 47,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
-    "line": 1105,
+    "line": 1302,
+    "column": 36,
+    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/index.ts",
+    "code": 2345,
+    "line": 1313,
+    "column": 36,
+    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/index.ts",
+    "code": 2322,
+    "line": 1318,
+    "column": 9,
+    "message": "Type '\"strict\" | \"natural\" | \"balanced\" | undefined' is not assignable to type '\"strict\" | \"natural\" | \"balanced\"'.\n  Type 'undefined' is not assignable to type '\"strict\" | \"natural\" | \"balanced\"'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/index.ts",
+    "code": 2322,
+    "line": 1321,
+    "column": 9,
+    "message": "Type 'number | undefined' is not assignable to type 'number'.\n  Type 'undefined' is not assignable to type 'number'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/index.ts",
+    "code": 2345,
+    "line": 1337,
+    "column": 40,
+    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/index.ts",
+    "code": 2345,
+    "line": 1338,
+    "column": 47,
+    "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/index.ts",
+    "code": 2345,
+    "line": 1340,
     "column": 45,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
-    "line": 1120,
+    "line": 1355,
     "column": 36,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
-    "line": 1121,
+    "line": 1356,
     "column": 34,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
-    "line": 1137,
+    "line": 1372,
     "column": 36,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
-    "line": 1138,
+    "line": 1373,
     "column": 34,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
-    "line": 1139,
+    "line": 1374,
     "column": 49,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
-    "line": 1147,
+    "line": 1382,
     "column": 36,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
-    "line": 1148,
+    "line": 1383,
     "column": 34,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
-    "line": 1160,
+    "line": 1395,
     "column": 36,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
-    "line": 1164,
+    "line": 1399,
     "column": 34,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
-    "line": 1165,
+    "line": 1400,
     "column": 49,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
-    "line": 1265,
+    "line": 1500,
     "column": 36,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
-    "line": 1284,
+    "line": 1519,
     "column": 36,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
-    "line": 1295,
+    "line": 1530,
     "column": 36,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
-    "line": 1349,
+    "line": 1584,
     "column": 36,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
-    "line": 1365,
+    "line": 1600,
     "column": 36,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
-    "line": 1393,
+    "line": 1627,
     "column": 34,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
-    "line": 1405,
+    "line": 1639,
     "column": 36,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
   },
   {
     "file": "upstream/hds-interlude/src/index.ts",
     "code": 2345,
-    "line": 1424,
+    "line": 1658,
     "column": 34,
     "message": "Argument of type 'Session<never, never, Context> | undefined' is not assignable to parameter of type 'Session<never, never, Context>'.\n  Type 'undefined' is not assignable to type 'Session<never, never, Context>'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/media-loading.ts",
+    "code": 2345,
+    "line": 114,
+    "column": 95,
+    "message": "Argument of type 'number | undefined' is not assignable to parameter of type 'number'.\n  Type 'undefined' is not assignable to type 'number'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/narrative-normalizers.ts",
+    "code": 2532,
+    "line": 585,
+    "column": 23,
+    "message": "Object is possibly 'undefined'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/narrative-normalizers.ts",
+    "code": 2532,
+    "line": 753,
+    "column": 17,
+    "message": "Object is possibly 'undefined'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/narrative-normalizers.ts",
+    "code": 2532,
+    "line": 846,
+    "column": 17,
+    "message": "Object is possibly 'undefined'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/narrative-normalizers.ts",
+    "code": 2532,
+    "line": 870,
+    "column": 19,
+    "message": "Object is possibly 'undefined'."
   },
   {
     "file": "upstream/hds-interlude/src/script/authored-actions.ts",
@@ -595,338 +959,205 @@
     "message": "Argument of type 'string | undefined' is not assignable to parameter of type 'string'.\n  Type 'undefined' is not assignable to type 'string'."
   },
   {
-    "file": "upstream/hds-interlude/src/script/commit-builder.ts",
-    "code": 7023,
-    "line": 191,
-    "column": 17,
-    "message": "'bindImmediateMessageAction' implicitly has return type 'any' because it does not have a return type annotation and is referenced directly or indirectly in one of its return expressions."
-  },
-  {
-    "file": "upstream/hds-interlude/src/script/commit-builder.ts",
-    "code": 7022,
-    "line": 196,
-    "column": 11,
-    "message": "'binding' implicitly has type 'any' because it does not have a type annotation and is referenced directly or indirectly in its own initializer."
-  },
-  {
-    "file": "upstream/hds-interlude/src/script/commit-builder.ts",
-    "code": 7006,
-    "line": 197,
-    "column": 84,
-    "message": "Parameter 'span' implicitly has an 'any' type."
-  },
-  {
     "file": "upstream/hds-interlude/src/service.ts",
     "code": 2322,
-    "line": 1025,
+    "line": 1070,
     "column": 69,
     "message": "Type 'null' is not assignable to type 'Term<string, boolean> | undefined'."
   },
   {
     "file": "upstream/hds-interlude/src/service.ts",
     "code": 2345,
-    "line": 1067,
+    "line": 1112,
     "column": 30,
     "message": "Argument of type 'string | undefined' is not assignable to parameter of type 'string'.\n  Type 'undefined' is not assignable to type 'string'."
   },
   {
     "file": "upstream/hds-interlude/src/service.ts",
     "code": 2345,
-    "line": 1088,
+    "line": 1134,
     "column": 60,
     "message": "Argument of type 'string | undefined' is not assignable to parameter of type 'string'.\n  Type 'undefined' is not assignable to type 'string'."
   },
   {
     "file": "upstream/hds-interlude/src/service.ts",
     "code": 2345,
-    "line": 1511,
+    "line": 1613,
     "column": 106,
     "message": "Argument of type 'Date | null' is not assignable to parameter of type 'Date | undefined'.\n  Type 'null' is not assignable to type 'Date | undefined'."
   },
   {
     "file": "upstream/hds-interlude/src/service.ts",
     "code": 2345,
-    "line": 1732,
+    "line": 1842,
     "column": 67,
     "message": "Argument of type 'string | undefined' is not assignable to parameter of type 'string'.\n  Type 'undefined' is not assignable to type 'string'."
   },
   {
     "file": "upstream/hds-interlude/src/service.ts",
     "code": 2345,
-    "line": 1739,
+    "line": 1849,
     "column": 73,
     "message": "Argument of type 'string | undefined' is not assignable to parameter of type 'string'.\n  Type 'undefined' is not assignable to type 'string'."
   },
   {
     "file": "upstream/hds-interlude/src/service.ts",
     "code": 2345,
-    "line": 1816,
+    "line": 1926,
     "column": 62,
     "message": "Argument of type 'string | undefined' is not assignable to parameter of type 'string'.\n  Type 'undefined' is not assignable to type 'string'."
   },
   {
     "file": "upstream/hds-interlude/src/service.ts",
     "code": 2345,
-    "line": 1920,
+    "line": 2057,
     "column": 42,
     "message": "Argument of type 'string | undefined' is not assignable to parameter of type 'string'.\n  Type 'undefined' is not assignable to type 'string'."
   },
   {
     "file": "upstream/hds-interlude/src/service.ts",
     "code": 2345,
-    "line": 1921,
+    "line": 2058,
     "column": 43,
     "message": "Argument of type 'string | undefined' is not assignable to parameter of type 'string'.\n  Type 'undefined' is not assignable to type 'string'."
   },
   {
     "file": "upstream/hds-interlude/src/service.ts",
     "code": 2345,
-    "line": 1948,
+    "line": 2085,
     "column": 71,
     "message": "Argument of type 'string | undefined' is not assignable to parameter of type 'string'.\n  Type 'undefined' is not assignable to type 'string'."
   },
   {
     "file": "upstream/hds-interlude/src/service.ts",
     "code": 2345,
-    "line": 1955,
+    "line": 2092,
     "column": 75,
     "message": "Argument of type 'string | undefined' is not assignable to parameter of type 'string'.\n  Type 'undefined' is not assignable to type 'string'."
   },
   {
     "file": "upstream/hds-interlude/src/service.ts",
     "code": 2322,
-    "line": 1958,
+    "line": 2095,
     "column": 7,
     "message": "Type 'string | undefined' is not assignable to type 'string'.\n  Type 'undefined' is not assignable to type 'string'."
   },
   {
     "file": "upstream/hds-interlude/src/service.ts",
     "code": 2322,
-    "line": 1958,
+    "line": 2095,
     "column": 31,
     "message": "Type 'string | undefined' is not assignable to type 'string'.\n  Type 'undefined' is not assignable to type 'string'."
   },
   {
     "file": "upstream/hds-interlude/src/service.ts",
     "code": 2322,
-    "line": 1959,
+    "line": 2096,
     "column": 7,
     "message": "Type 'string | undefined' is not assignable to type 'string'.\n  Type 'undefined' is not assignable to type 'string'."
   },
   {
     "file": "upstream/hds-interlude/src/service.ts",
     "code": 2322,
-    "line": 1960,
+    "line": 2097,
     "column": 7,
     "message": "Type 'string | undefined' is not assignable to type 'string'.\n  Type 'undefined' is not assignable to type 'string'."
   },
   {
     "file": "upstream/hds-interlude/src/service.ts",
-    "code": 7006,
-    "line": 2465,
-    "column": 56,
-    "message": "Parameter 'id' implicitly has an 'any' type."
-  },
-  {
-    "file": "upstream/hds-interlude/src/service.ts",
     "code": 2322,
-    "line": 2756,
+    "line": 2664,
     "column": 11,
     "message": "Type 'BufferedGroupTurn | { storyId: string; groupId: string; rule: GroupChatRule; channelId: string | undefined; messages: never[]; revision: number; mentionedBot: false; quotedBot: false; }' is not assignable to type 'BufferedGroupTurn'.\n  Type '{ storyId: string; groupId: string; rule: GroupChatRule; channelId: string | undefined; messages: never[]; revision: number; mentionedBot: false; quotedBot: false; }' is not assignable to type 'BufferedGroupTurn'.\n    Types of property 'channelId' are incompatible.\n      Type 'string | undefined' is not assignable to type 'string'.\n        Type 'undefined' is not assignable to type 'string'."
   },
   {
     "file": "upstream/hds-interlude/src/service.ts",
     "code": 2322,
-    "line": 2761,
+    "line": 2669,
     "column": 5,
     "message": "Type 'string | undefined' is not assignable to type 'string'.\n  Type 'undefined' is not assignable to type 'string'."
   },
   {
     "file": "upstream/hds-interlude/src/service.ts",
-    "code": 2532,
-    "line": 2876,
-    "column": 46,
-    "message": "Object is possibly 'undefined'."
-  },
-  {
-    "file": "upstream/hds-interlude/src/service.ts",
-    "code": 2532,
-    "line": 2877,
-    "column": 46,
-    "message": "Object is possibly 'undefined'."
-  },
-  {
-    "file": "upstream/hds-interlude/src/service.ts",
-    "code": 2345,
-    "line": 4083,
-    "column": 61,
-    "message": "Argument of type 'number | undefined' is not assignable to parameter of type 'number'.\n  Type 'undefined' is not assignable to type 'number'."
-  },
-  {
-    "file": "upstream/hds-interlude/src/service.ts",
-    "code": 2345,
-    "line": 4083,
-    "column": 95,
-    "message": "Argument of type 'number | undefined' is not assignable to parameter of type 'number'.\n  Type 'undefined' is not assignable to type 'number'."
+    "code": 2322,
+    "line": 3689,
+    "column": 13,
+    "message": "Type '{ kind: any; occurredAt: Date | undefined; }[]' is not assignable to type 'RhythmSampleEntry[]'.\n  Type '{ kind: any; occurredAt: Date | undefined; }' is not assignable to type 'RhythmSampleEntry'.\n    Types of property 'occurredAt' are incompatible.\n      Type 'Date | undefined' is not assignable to type 'Date'.\n        Type 'undefined' is not assignable to type 'Date'."
   },
   {
     "file": "upstream/hds-interlude/src/service.ts",
     "code": 18048,
-    "line": 4111,
-    "column": 49,
-    "message": "'config.maxFileSizeMB' is possibly 'undefined'."
-  },
-  {
-    "file": "upstream/hds-interlude/src/service.ts",
-    "code": 18048,
-    "line": 4129,
-    "column": 26,
-    "message": "'config.maxFileSizeMB' is possibly 'undefined'."
-  },
-  {
-    "file": "upstream/hds-interlude/src/service.ts",
-    "code": 18048,
-    "line": 4133,
-    "column": 43,
-    "message": "'config.maxFileSizeMB' is possibly 'undefined'."
-  },
-  {
-    "file": "upstream/hds-interlude/src/service.ts",
-    "code": 18048,
-    "line": 4144,
-    "column": 60,
-    "message": "'config.maxFileSizeMB' is possibly 'undefined'."
+    "line": 3692,
+    "column": 40,
+    "message": "'entry.occurredAt' is possibly 'undefined'."
   },
   {
     "file": "upstream/hds-interlude/src/service.ts",
     "code": 18047,
-    "line": 5667,
+    "line": 4610,
     "column": 80,
     "message": "'participant' is possibly 'null'."
   },
   {
     "file": "upstream/hds-interlude/src/service.ts",
+    "code": 2322,
+    "line": 5373,
+    "column": 7,
+    "message": "Type '\"strict\" | \"natural\" | \"balanced\" | undefined' is not assignable to type '\"strict\" | \"natural\" | \"balanced\"'.\n  Type 'undefined' is not assignable to type '\"strict\" | \"natural\" | \"balanced\"'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/service.ts",
+    "code": 2322,
+    "line": 5376,
+    "column": 7,
+    "message": "Type 'number | undefined' is not assignable to type 'number'.\n  Type 'undefined' is not assignable to type 'number'."
+  },
+  {
+    "file": "upstream/hds-interlude/src/service.ts",
     "code": 2532,
-    "line": 6529,
+    "line": 5531,
     "column": 28,
     "message": "Object is possibly 'undefined'."
   },
   {
     "file": "upstream/hds-interlude/src/service.ts",
     "code": 2722,
-    "line": 6529,
+    "line": 5531,
     "column": 28,
     "message": "Cannot invoke an object which is possibly 'undefined'."
   },
   {
     "file": "upstream/hds-interlude/src/service.ts",
     "code": 18047,
-    "line": 6568,
+    "line": 5570,
     "column": 41,
     "message": "'completed.emotionalOffset' is possibly 'null'."
   },
   {
     "file": "upstream/hds-interlude/src/service.ts",
     "code": 18047,
-    "line": 6568,
+    "line": 5570,
     "column": 78,
     "message": "'completed.emotionalOffset' is possibly 'null'."
   },
   {
     "file": "upstream/hds-interlude/src/service.ts",
-    "code": 7006,
-    "line": 7118,
-    "column": 30,
-    "message": "Parameter 'segment' implicitly has an 'any' type."
-  },
-  {
-    "file": "upstream/hds-interlude/src/service.ts",
-    "code": 18048,
-    "line": 7811,
-    "column": 97,
-    "message": "'endpoint' is possibly 'undefined'."
-  },
-  {
-    "file": "upstream/hds-interlude/src/service.ts",
-    "code": 7006,
-    "line": 8152,
-    "column": 137,
-    "message": "Parameter 'id' implicitly has an 'any' type."
-  },
-  {
-    "file": "upstream/hds-interlude/src/service.ts",
-    "code": 7006,
-    "line": 8392,
-    "column": 16,
-    "message": "Parameter 'value' implicitly has an 'any' type."
-  },
-  {
-    "file": "upstream/hds-interlude/src/service.ts",
-    "code": 7006,
-    "line": 8393,
-    "column": 14,
-    "message": "Parameter 'left' implicitly has an 'any' type."
-  },
-  {
-    "file": "upstream/hds-interlude/src/service.ts",
-    "code": 7006,
-    "line": 8393,
-    "column": 20,
-    "message": "Parameter 'right' implicitly has an 'any' type."
-  },
-  {
-    "file": "upstream/hds-interlude/src/service.ts",
-    "code": 7006,
-    "line": 8396,
-    "column": 45,
-    "message": "Parameter 'value' implicitly has an 'any' type."
-  },
-  {
-    "file": "upstream/hds-interlude/src/service.ts",
     "code": 2345,
-    "line": 8679,
+    "line": 7035,
     "column": 73,
     "message": "Argument of type 'string | undefined' is not assignable to parameter of type 'string'.\n  Type 'undefined' is not assignable to type 'string'."
   },
   {
-    "file": "upstream/hds-interlude/src/service.ts",
-    "code": 18048,
-    "line": 11027,
-    "column": 30,
-    "message": "'state.scenePresence' is possibly 'undefined'."
-  },
-  {
-    "file": "upstream/hds-interlude/src/service.ts",
-    "code": 2532,
-    "line": 13153,
-    "column": 17,
-    "message": "Object is possibly 'undefined'."
-  },
-  {
-    "file": "upstream/hds-interlude/src/service.ts",
-    "code": 2532,
-    "line": 13236,
-    "column": 17,
-    "message": "Object is possibly 'undefined'."
-  },
-  {
-    "file": "upstream/hds-interlude/src/service.ts",
-    "code": 7006,
-    "line": 13656,
-    "column": 21,
-    "message": "Parameter 'value' implicitly has an 'any' type."
-  },
-  {
     "file": "upstream/hds-interlude/src/world-seeder.ts",
     "code": 18048,
-    "line": 110,
+    "line": 112,
     "column": 55,
     "message": "'slice' is possibly 'undefined'."
   },
   {
     "file": "upstream/hds-interlude/src/world-seeder.ts",
     "code": 18048,
-    "line": 110,
+    "line": 112,
     "column": 72,
     "message": "'slice' is possibly 'undefined'."
   }

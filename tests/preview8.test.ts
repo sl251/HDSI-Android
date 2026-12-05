@@ -124,10 +124,11 @@ test('real Koishi model requests stop at budget, retain quota after restart, and
   } finally { await host?.stop(); await new Promise<void>(resolve => api.close(() => resolve())) }
 })
 
-test('rc57 mobile patches apply LF and CRLF fixtures, are idempotent and reject unknown anchors', async () => {
+test('1.0.1 mobile patches apply LF and CRLF fixtures, are idempotent and reject unknown anchors', async () => {
   // Import is read-only; use isolated strings/temporary source files, never mutate vendored sources.
-  const { mobilePatches, mobileTestPatches, applyMobilePatches, patchMobile } = await import('../scripts/patch-mobile-hds.mjs')
-  const { writeFileSync, rmSync } = await import('node:fs')
+  const { mobilePatches, applyMobilePatches, patchMobile } = await import('../scripts/patch-mobile-hds.mjs')
+  const { mkdirSync, writeFileSync, rmSync } = await import('node:fs')
+  const { dirname } = await import('node:path')
   const directory = mkdtempSync(join(tmpdir(), 'hds-patch81-'))
   try {
     for (const [name, patches] of Object.entries(mobilePatches) as [string, { before: string; after: string }[]][]) {
@@ -139,14 +140,9 @@ test('rc57 mobile patches apply LF and CRLF fixtures, are idempotent and reject 
       assert.equal(applyMobilePatches(baseline.replace(/\n/g, '\r\n'), name), actual)
       assert.equal(applyMobilePatches(applied, name), applied)
       assert.throws(() => applyMobilePatches(baseline.replace(patches[0].before, 'unknown-source'), name), /unknown\/ambiguous anchor/)
-      writeFileSync(join(directory, name), baseline)
-    }
-    for (const [name, patches] of Object.entries(mobileTestPatches) as [string, { before: string; after: string }[]][]) {
-      const actual = readFileSync(`upstream/hds-interlude/test/${name}`, 'utf8').replace(/\r\n/g, '\n')
-      let baseline = actual
-      for (const patch of [...patches].reverse()) baseline = baseline.replace(patch.after, () => patch.before)
-      assert.equal(applyMobilePatches(baseline, name, mobileTestPatches), actual)
-      assert.equal(applyMobilePatches(actual, name, mobileTestPatches), actual)
+      const path = join(directory, name)
+      mkdirSync(dirname(path), { recursive: true })
+      writeFileSync(path, baseline)
     }
     writeFileSync(join(directory, 'endpoints.ts'), readFileSync('upstream/hds-interlude/src/endpoints.ts', 'utf8'))
     patchMobile(directory)

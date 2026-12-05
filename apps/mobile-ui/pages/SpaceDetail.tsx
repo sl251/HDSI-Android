@@ -135,7 +135,7 @@ export function SpaceDetail({
           <div><dt>ABI / 页大小</dt><dd>{runtime ? `${runtime.device.abi} / ${runtime.device.pageSize} B` : '—'}</dd></div>
           <div><dt>表情包占用</dt><dd>{(libraryBytes(stickers) / 1024 ** 2).toFixed(2)} MiB（含已发送原件）</dd></div>
           <div><dt>可用空间</dt><dd>{runtime ? `${(runtime.device.availableBytes / 1024 ** 3).toFixed(2)} GiB` : '—'}</dd></div>
-          <div><dt>应用 / HDS</dt><dd>{runtime?.version || '—'} / rc57</dd></div>
+          <div><dt>应用 / HDS</dt><dd>{runtime?.version || '—'} / {runtime?.hds || '—'}</dd></div>
         </dl>
         <div className="actions">
           <button className="secondary" disabled={!native || busy} onClick={() => act(async () => setDiagnostic(await bridge.diagnostics({ probe: true })))}>查看安装诊断</button>

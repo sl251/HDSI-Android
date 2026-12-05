@@ -1,6 +1,6 @@
 # 移动宿主与上游边界
 
-当前上游基线为 **HDS-Interlude `1.0.1-rc57`**，固定提交 `ab512ec6b9dc00b9f738c062fe576e711a739151`。原始 AGPL LICENSE 和文档保留；宿主不重写叙事协议、事实提交或记忆层。**下文 Preview 9.1 / rc56 为历史迁移记录，不代表现行上游版本。**
+当前引擎为 **HDS-Interlude `1.0.1`**，固定提交 `cafc0717f2754777e631a4937d2d62c5b1bd649a`。原始 AGPL LICENSE 和文档保留；宿主不重写事实提交或记忆层。现行补丁与验证见 [HD-SI-10-MIGRATION.md](HD-SI-10-MIGRATION.md)。下文 rc56/rc57 及 Preview 小节为历史记录。
 
 - endpoints.ts、types.ts、service.ts：增加 local 通道类型，mobile-local 端点不冒用 QQ 身份。
 - narrator.ts：增加可选角色卡上下文钩子。原始引擎系统指令保持第一条，角色/示例/世界书与引擎契约分开，creator_notes 不注入。
@@ -16,7 +16,7 @@ preview.4 的模型分工直接使用原 HDS provider flags / failover / SSE 路
 Preview7：复用原版 sidecar/native 识图路由，原生桥接新增图片压缩、外观文件与故事存档事务。见闻管理复用原版事实、待办、overlay 和 compact API；`mobileManageFact` 在修改前失效旧叙事工作并刷新连续性缓存。详见 `docs/PREVIEW7.md`。
 
 
-## 当前 rc57 基线（Preview 9.5.2）
+## 历史 rc57 基线（Preview 9.5.2）
 
 - `scripts/vendor-hds.mjs` 固定使用上游 tag `1.0.1-rc57` 和提交 `ab512ec6b9dc00b9f738c062fe576e711a739151`。
 - `scripts/patch-mobile-hds.mjs` 当前重放 `scripts/mobile-hds-rc57.patch`；历史 `mobile-hds-rc56.patch` 和仍被引用的 `mobile-hds-rc56-tests.patch` 文件名不应仅为消除旧版文案而改名。
@@ -92,3 +92,6 @@ rc56 行为关注点：Urge 采用五档节奏与对话密度的乘法调度、�
 此修正取代上一节的“先确认文字，再补发语音”行为：QQ 先完成合成与编码，语音成功时以其回执完成投递；合成、读取或编码失败，以及 OneBot 明确非零 retcode 拒绝时回退文字。语音超时、网络错误或空回执按结果未知处理，不追加文字。宿主等待所选媒介投递结束，沿用上游执行键防止并发补偿发送，关停继续排空已登记任务。原生额度、冷却及角色意愿门禁保持生效。
 
 回归入口为 `tests/media-controls.test.ts`、`tests/preview91-m3.test.ts`、`tests/m4.test.ts` 与 `tests/media-controls-ui.mjs`；Android 表情导入门禁、AtomicFile 清单及共享存储锁由 `StickerImportPolicyTest`、`StickerStoreTest` 验证。真实手机 QQ 收发仍待验收。
+## HDS 1.0.1 replay
+
+For the active Android pin and host adapters, see [HD-SI-10-MIGRATION.md](HD-SI-10-MIGRATION.md). Verify the pinned Git archive and two patch replays without replacing the vendor tree with `node scripts/vendor-hds.mjs --check`. The rc56/rc57 instructions above are historical.

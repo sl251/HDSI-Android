@@ -88,6 +88,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p artifacts
+          node scripts/vendor-hds.mjs --check
           npm test 2>&1 | tee artifacts/host-tests.log
           npm run build
           npx cap sync android

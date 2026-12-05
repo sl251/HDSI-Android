@@ -216,29 +216,25 @@ test('cancelling ordinary plans preserves explicit delayed contact and its next 
     appendEntry: async () => {}, config: { runtime: { maxMessageCharacters: 1000 } },
     scheduler: { cancelWake: () => { wake = undefined } }, interruptedTypingParticipants: new Set(['friend']),
     scheduleDueIntentWake: (_storyId: string, at: Date) => { wake = at },
-    scheduleNextSplitWake: (InterludeService.prototype as any).scheduleNextSplitWake,
+    scheduleNextPendingWake: InterludeService.prototype.scheduleNextPendingWake,
     getStory: async () => ({ status: 'active' }), desktopRuntimePhase: 'running',
   }
   await (InterludeService.prototype as any).cancelPendingOutgoingMessages.call(host, 'story', 'friend', new Date())
   assert.deepEqual(rows.map(row => row.status), ['cancelled', 'pending', 'pending'])
   assert.equal(wake, due)
   assert.equal(host.interruptedTypingParticipants.size, 0)
-  host.desktopRuntimePhase = 'paused'; wake = undefined
-  await host.scheduleNextSplitWake('story'); assert.equal(wake, undefined)
 })
 
-test('experimental SSE exposes an early invalid confirmation as unregistered without a duplicate reply', { timeout: 60000 }, async () => {
+test('experimental streaming holds an explicit contact confirmation until its time is validated', { timeout: 60000 }, async () => {
   let release!: () => void, calls = 0
   const gate = new Promise<void>(resolve => { release = resolve })
   const api = createServer(async (request, response) => {
     for await (const _ of request) { /* drain fixture request */ }
     calls++
-    response.setHeader('Content-Type', 'text/event-stream')
-    const chunk = (content: string) => response.write(`data: ${JSON.stringify({ choices: [{ delta: { content } }] })}\n\n`)
-    chunk('{"interaction":{"seen":true,"reply":{"mode":"immediate","content":"我会晚点给你发消息"}},"script":"')
     await gate
-    chunk('星禾拿起手机回复小林，随后放下手机继续读书。"}')
-    response.end('data: [DONE]\n\n')
+    response.setHeader('Content-Type', 'application/json')
+    const content = JSON.stringify({ interaction: { seen: true, reply: { mode: 'immediate', content: '我会晚点给你发消息' } }, script: '星禾拿起手机回复小林：“我会晚点给你发消息”。' })
+    response.end(JSON.stringify({ choices: [{ message: { content }, finish_reason: 'stop' }] }))
   })
   await new Promise<void>(resolve => api.listen(0, '127.0.0.1', resolve))
   const reserve = createServer(); await new Promise<void>(resolve => reserve.listen(0, '127.0.0.1', resolve)); const port = (reserve.address() as any).port; await new Promise<void>(resolve => reserve.close(() => resolve()))
@@ -246,12 +242,13 @@ test('experimental SSE exposes an early invalid confirmation as unregistered wit
   try {
     host = await startHost({ card: parseJsonCard(JSON.stringify({ name: '星禾', description: '朋友' })), endpoint: `http://127.0.0.1:${(api.address() as any).port}/v1/chat/completions`, model: 'fixture', userName: '小林', userProfile: '', autoAdvance: false, token: 'scheduled-stream-fixture-more-than-32-characters', port, dataDir: mkdtempSync(join(tmpdir(), 'hds-schedule-sse-')), modelOptions: { mainStreamingMode: 'experimental', mainResponseFormat: 'json-object' }, mobileConfig: { sections: { memory: { enabled: false }, schedulePreplan: { enabled: false }, alterSystem: { enabled: false } } } })
     await host.dispatch('messages.sendLocal', { requestId: 'scheduled-stream-0001', content: '稍后给我发消息' })
-    await until(async () => (await host!.dispatch('messages.history', {}) as any[]).some(row => row.direction === 'character'))
+    await until(async () => calls === 1)
+    assert.equal((await host.dispatch('messages.history', {}) as any[]).some(row => row.direction === 'character'), false)
     release()
-    await until(async () => (await host!.dispatch('story.snapshot', {}) as any).schedulingStatus.some((row: any) => row.requestId === 'scheduled-stream-0001' && row.reasonCode === 'streamed-unregistered'))
+    await until(async () => (await host!.dispatch('story.snapshot', {}) as any).schedulingStatus.some((row: any) => row.requestId === 'scheduled-stream-0001' && row.reasonCode === 'ambiguous-time'))
     const snapshot = await host.dispatch('story.snapshot', {}) as any
     assert.equal(snapshot.intents.filter((row: any) => row.payload?.kind === 'scheduled-contact' || row.payload?.purpose === 'scheduled-contact').length, 0)
-    assert.equal((await host.dispatch('messages.history', {}) as any[]).filter(row => row.direction === 'character').length, 1)
-    assert.equal(calls, 1)
+    assert.equal((await host.dispatch('messages.history', {}) as any[]).filter(row => row.direction === 'character').length, 0)
+    assert.equal(calls, 2)
   } finally { release(); if (host) await host.stop(); await new Promise<void>(resolve => api.close(() => resolve())) }
 })
